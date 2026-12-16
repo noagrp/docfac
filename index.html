@@ -26,7 +26,11 @@
 .paper .flex-layout.cHead,.pagination-measure .flex-layout.cHead{min-height:0!important;grid-template-columns:unset}.paper .info .lab{width:29mm}.paper .info td{padding:2px 3px}.paper .docTable th,.paper .docTable td{padding:5px 6px}.paper .doctitle{font-size:13px;margin:5px 0 13px}.paper .totals{width:78mm;margin:10px 0 0 auto}.paper .siggrid{gap:13px;margin-top:10px}.paper .sig{min-height:35mm}.paper .sigtitle{min-height:12mm}.paper .sigline{margin-top:18mm}.paper .ack{margin-bottom:5mm;padding-top:8px}.paper .footer{left:var(--page-m,15mm);right:var(--page-m,15mm);bottom:5mm;font-size:9px}.paper .notes{margin-top:8px}.paper>*{flex-shrink:0}
 @media print{#preview>.paper{zoom:1!important;margin:0!important;height:calc(var(--page-h,297mm) - 1mm)!important;min-height:0!important}#docMain>.preview{display:block!important}}
 [hidden]{display:none!important}
+
+#unsavedDialog{width:min(440px,calc(100% - 32px));padding:22px;border:1px solid #dbe3ea;border-radius:14px;color:#111827;background:#fff;box-shadow:0 12px 48px #0003}#unsavedDialog::backdrop{background:#0f172a80}#unsavedDialog h2{font-size:19px;margin:0 0 10px}#unsavedDialog p{font-size:14px;line-height:1.5;color:#475569;margin:0 0 18px}#unsavedDialog .dialog-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#unsavedDialog button{padding:10px 14px}#unsavedDialog .danger{color:#b91c1c;background:#fff;border-color:#fecaca}
+@media(max-width:480px){#unsavedDialog .dialog-actions{display:grid;grid-template-columns:1fr}#unsavedDialog button{width:100%}}
 </style></head><body>
+<dialog id="unsavedDialog" aria-labelledby="unsavedHeading" aria-describedby="unsavedMessage"><h2 id="unsavedHeading">Unsaved changes</h2><p id="unsavedMessage">Your current document has unsaved changes. Save a JSON file before continuing, discard the changes, or cancel to keep editing.</p><form method="dialog" class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button value="discard" class="danger">Discard changes</button><button value="save" class="primary">Save File</button></form></dialog>
 <header><div><h1>DocFac</h1><div class="sub">Flexible business document generator</div></div><div class="actions"><button id="newBtn">New</button><label class="filebtn">Open<input id="openFile" type="file" accept=".json,application/json"></label><button id="saveBtn">Save File</button><button id="pdfBtn" class="primary">Export PDF</button></div></header>
 <nav class="tabs"><button class="tab active" data-tab="create">Create</button><button class="tab" data-tab="company">Business Profiles</button><button class="tab" data-tab="global">Placeholders</button><button class="tab" data-tab="template">Doc Template Settings</button><button class="tab" data-tab="backup">Backup / Restore</button></nav>
 <main id="docMain" class="on-workspace-tab"><section class="workspace"><section id="create" class="panel active">
@@ -196,10 +200,17 @@ function markDocumentSaved(){cleanDocSnapshot=documentSnapshot()}
 function hasUnsavedDocument(){return cleanDocSnapshot!==null&&documentSnapshot()!==cleanDocSnapshot}
 async function confirmDocumentChange(){
  if(!hasUnsavedDocument())return true;
- const choice=prompt('Unsaved changes. Type S to Save File, D to Discard changes, or C to Cancel.','S');
- if(choice===null||choice.trim().toUpperCase()==='C')return false;
- if(choice.trim().toUpperCase()==='S')return saveDocumentFile();
- return choice.trim().toUpperCase()==='D';
+ const dialog=document.getElementById('unsavedDialog');
+ if(dialog.open)return false;
+ return new Promise(resolve=>{
+  dialog.returnValue='cancel';
+  dialog.addEventListener('close',()=>{
+   if(dialog.returnValue==='save'){
+    try{resolve(saveDocumentFile()===true)}catch(error){alert('Unable to export the document: '+error.message);resolve(false)}
+   }else resolve(dialog.returnValue==='discard');
+  },{once:true});
+  dialog.showModal();
+ });
 }
 window.addEventListener('beforeunload',event=>{if(hasUnsavedDocument()){event.preventDefault();event.returnValue=''}});
 function newDoc(type){
@@ -614,7 +625,7 @@ if(e.target.dataset.cfdown!==undefined){let i=+e.target.dataset.cfdown,a=profile
 if(e.target.dataset.delcf!==undefined){profile().company.fields.splice(+e.target.dataset.delcf,1);refresh()}
 if(e.target.id==='removeLogo'){profile().company.logo='';refresh()}
 if(e.target.id==='exportSettings')download('docfac-settings.json',{kind:'DocFacSettings',settings});
-if(e.target.id==='resetBtn'&&confirm('Reset DocFac settings?')){settings=migrateSettings(clone(defaults));normalizeProfiles();saveSettings();newDoc('Delivery Order');refresh()}
+if(e.target.id==='resetBtn'&&(await confirmDocumentChange())&&confirm('Reset DocFac settings?')){settings=migrateSettings(clone(defaults));normalizeProfiles();saveSettings();newDoc('Delivery Order');refresh()}
 });
 document.addEventListener('input',e=>{
 if(e.target.dataset.placeholderKey){globals()[e.target.dataset.placeholderKey]=e.target.value;saveSettings();renderPreview();return;}if(e.target.dataset.panelText){const [area,i]=e.target.dataset.panelText.split(':');layoutConfig(area).panels[+i].text=e.target.value;if(area!=='footer')saveSettings();renderPreview();return;}
@@ -677,7 +688,7 @@ document.addEventListener('change',async e=>{
   if(status)status.textContent='Logo saved in this browser.';
  }catch(error){if(status)status.textContent='Logo not saved: '+error.message;alert('Logo upload failed: '+error.message)}
  finally{input.disabled=false;input.value=''}
-}if(e.target.dataset.cfplace!==undefined){profile().company.fields[+e.target.dataset.cfplace].place=e.target.value;refresh()}if(e.target.dataset.cflayout!==undefined){profile().company.fields[+e.target.dataset.cflayout].layout=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjop!==undefined){tpl().adjustments[+e.target.dataset.adjop].operation=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjmode!==undefined){tpl().adjustments[+e.target.dataset.adjmode].mode=e.target.value;saveSettings();renderPreview()}if(e.target.id==='subtotalOn'){tpl().subtotal=subtotalOn.checked;saveSettings();renderPreview()}if(['sig1On','sig2On','sig3On'].includes(e.target.id)){documentSignatures().sigEnabled=[sig1On.checked,sig2On.checked,sig3On.checked];renderPreview()}if(e.target.id==='openFile'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.doc)throw 0;
+}if(e.target.dataset.cfplace!==undefined){profile().company.fields[+e.target.dataset.cfplace].place=e.target.value;refresh()}if(e.target.dataset.cflayout!==undefined){profile().company.fields[+e.target.dataset.cflayout].layout=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjop!==undefined){tpl().adjustments[+e.target.dataset.adjop].operation=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjmode!==undefined){tpl().adjustments[+e.target.dataset.adjmode].mode=e.target.value;saveSettings();renderPreview()}if(e.target.id==='subtotalOn'){tpl().subtotal=subtotalOn.checked;saveSettings();renderPreview()}if(['sig1On','sig2On','sig3On'].includes(e.target.id)){documentSignatures().sigEnabled=[sig1On.checked,sig2On.checked,sig3On.checked];renderPreview()}if(e.target.id==='openFile'&&e.target.files[0]){const file=e.target.files[0];e.target.value='';if(!(await confirmDocumentChange()))return;let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.doc)throw 0;
   let target=p.profileId&&settings.profiles.find(x=>x.id===p.profileId);
   if(!target&&p.company)target=settings.profiles.find(x=>profileLabel(x)===p.company.name);
   if(!target&&p.company){target={id:nextProfileId(),company:clone(p.company),fonts:clone(defaults.fonts),templates:clone(defaults.templates)};settings.profiles.push(target)}
@@ -685,8 +696,8 @@ document.addEventListener('change',async e=>{
   if(p.company)profile().company=clone(p.company);if(p.fonts)profile().fonts=Object.assign({},defaults.fonts,p.fonts);if(p.customLayouts)profile().customLayouts=clone(p.customLayouts);if(p.globalPlaceholders)profile().globalPlaceholders=clone(p.globalPlaceholders);
   if(p.template){normalizeTemplateFields(p.template,p.doc.fieldValues);profile().templates[p.doc.type]=clone(p.template)}
   doc=p.doc;doc.terms=doc.terms||'';doc.termsTemplateId=doc.termsTemplateId||'';if(!doc.footerConfig&&p.company){documentFooter().text=p.company.footer||'';if(documentFooter().text.trim()&&!documentFooter().layout.panels.some(v=>panelText(v).trim()))documentFooter().layout={columns:1,panels:[{align:'center',text:'{footerText}'}]};}if(doc.type==='Statement of Claim'&&p.template?.columns?.some(c=>c[0]==='amount'&&c[2]==='formula')){for(const r of doc.items||[]){if(r.amount==null||r.amount==='')r.amount=String(currencyNumber(r.qty)*currencyNumber(r.unit_price))}}normalizeProfiles();refresh();markDocumentSaved();showDocPage('create')
-}catch{alert('Invalid DocFac document file.')}};r.readAsText(e.target.files[0])}
-if(e.target.id==='importSettings'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.settings)throw 0;settings=migrateSettings(p.settings);normalizeProfiles();saveSettings();newDoc(Object.keys(profile().templates)[0]);refresh()}catch{alert('Invalid settings file.')}};r.readAsText(e.target.files[0])}});
+}catch{alert('Invalid DocFac document file.')}};r.readAsText(file)}
+if(e.target.id==='importSettings'&&e.target.files[0]){const file=e.target.files[0];e.target.value='';if(!(await confirmDocumentChange()))return;let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.settings)throw 0;settings=migrateSettings(p.settings);normalizeProfiles();saveSettings();newDoc(Object.keys(profile().templates)[0]);refresh()}catch{alert('Invalid settings file.')}};r.readAsText(file)}});
 let dragFrom=null;
 document.addEventListener('dragstart',e=>{const row=e.target.closest('.dragcol');if(!row)return;dragFrom=Number(row.dataset.colindex);row.classList.add('dragging');e.dataTransfer.effectAllowed='move'});
 document.addEventListener('dragend',e=>{const row=e.target.closest('.dragcol');if(row)row.classList.remove('dragging');dragFrom=null});
