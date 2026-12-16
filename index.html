@@ -4,44 +4,70 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DocFac</title>
 <link rel="icon" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-*{box-sizing:border-box}html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;font-family:Arial,sans-serif;background:#eef2f6;color:#111827}header{position:sticky;top:0;z-index:20;background:#111827;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}h1{font-size:22px;margin:0}.sub{font-size:12px;color:#cbd5e1}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.filebtn{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer}.filebtn input{display:none}.primary{background:#2563eb;color:#fff;border-color:#2563eb}.tabs{position:sticky;top:64px;z-index:19;background:#fff;border-bottom:1px solid #d9e0e7;padding:8px 12px;display:flex;gap:6px;overflow:auto}.tab{border:0;background:transparent;color:#475569}.tab.active{background:#111827;color:#fff}main{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:16px;max-width:1500px;margin:16px auto;padding:0 16px 30px}.workspace,.preview,.panel,.card{min-width:0}.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:14px;margin-bottom:12px}.card h2{font-size:15px;margin:0 0 10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#334155;min-width:0}input,select,textarea{font:inherit;width:100%;max-width:100%;min-width:0;padding:8px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{font-size:12px;color:#64748b;font-weight:400}.stack{display:flex;flex-direction:column;gap:8px}.cfg>*{min-width:0}.detailcfg>*{min-width:0}.totalcfg>*{min-width:0}.cfg{display:grid;grid-template-columns:1fr 1.5fr .8fr .75fr auto auto auto;gap:8px;align-items:end;border:1px solid #e2e8f0;background:#f8fafc;border-radius:9px;padding:8px}.detailcfg{display:grid;grid-template-columns:1.2fr .9fr .9fr auto auto auto;gap:8px;align-items:end;border:1px solid #e2e8f0;background:#f8fafc;border-radius:9px;padding:8px}.totalcfg{display:grid;grid-template-columns:1.1fr .8fr .8fr .8fr auto;gap:8px;align-items:end;border:1px solid #e2e8f0;background:#f8fafc;border-radius:9px;padding:8px}.presetbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}.info .value{white-space:pre-line;line-height:1.35}.small{font-size:12px;padding:6px 8px}.draglist{display:flex;flex-direction:column;gap:7px}.dragcol>*{min-width:0}.dragcol{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:9px 10px;border:1px solid #dbe3ea;border-radius:9px;background:#f8fafc;cursor:grab}.dragcol.dragging{opacity:.45}.draghandle{font-size:18px;color:#64748b;user-select:none}.dragcol .key{font-size:11px;color:#64748b}.danger{color:#b91c1c;border-color:#fecaca}.tblwrap{overflow:auto}.editTable{width:100%;border-collapse:collapse;min-width:620px}.editTable th,.editTable td{border:1px solid #dce2e8;padding:5px}.editTable th{background:#f8fafc;font-size:11px;text-align:left}.editTable input{border:0;padding:6px;background:transparent}.trash{border:0;background:transparent;color:#b91c1c;padding:4px}.previewTitle{display:flex;justify-content:space-between;margin:0 4px 8px}.paper{width:210mm;min-height:297mm;background:#fff;margin:0 auto 18px;padding:12mm 14mm 12mm;box-shadow:0 4px 18px #0002;position:relative;color:#111;font-size:11px;font-family:var(--font-body,Arial,sans-serif)}.cHead{font-family:var(--font-header,Arial,sans-serif);display:grid;grid-template-columns:26mm 1fr 26mm;align-items:start;text-align:center;min-height:30mm}.logo{max-width:23mm;max-height:23mm;object-fit:contain}.cname{font-size:20px;font-weight:800}.cline{line-height:1.35;margin-top:3px}.cfields{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:14px;row-gap:2px;margin-top:3px}.cfield{min-width:0;overflow-wrap:anywhere}.cfield.half{flex:0 1 auto}.cfield.full{flex:0 0 100%;width:100%}.doctitle{font-family:var(--font-title,Arial,sans-serif);text-align:center;font-size:13px;font-weight:800;text-decoration:underline;margin:5px 0 13px}.info{font-family:var(--font-body,Arial,sans-serif);width:100%;border-collapse:collapse;margin-bottom:9px}.info td{padding:2px 3px;vertical-align:top}.info .lab{width:29mm;font-weight:700}.info .colon{width:3mm}.docTable{font-family:var(--font-items,Arial,sans-serif);width:100%;border-collapse:collapse;table-layout:fixed}.docTable th{border-top:1px solid #333;border-bottom:1px solid #333;padding:4px;text-align:center}.docTable td{border-right:1px solid #555;padding:5px 6px;vertical-align:top;overflow-wrap:anywhere}.docTable td:first-child{border-left:1px solid #555}.docTable tbody tr:last-child td{border-bottom:1px solid #555}.num{text-align:right}.notes{font-family:var(--font-body,Arial,sans-serif);white-space:pre-wrap;line-height:1.45;margin-top:8px}.totals{font-family:var(--font-body,Arial,sans-serif);width:78mm;margin:10px 0 0 auto;border-collapse:collapse}.totals td{padding:3px 4px}.totals td:last-child{text-align:right}.totals .grand{border-top:1px solid #333;font-weight:800}.ack{font-family:var(--font-body,Arial,sans-serif);border-top:1px solid #777;margin-top:14px;padding-top:8px}.siggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:10px}.sig{min-height:35mm}.sigtitle{font-weight:700;min-height:12mm;white-space:pre-line}.sigline{margin-top:18mm;border-top:1px solid #555;padding-top:3px;white-space:pre-line;line-height:1.35}.footer{font-family:var(--font-footer,Arial,sans-serif);position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#555}.notice{background:#fff7df;border:1px solid #f2d58b;border-radius:10px;padding:12px;font-size:12px;margin-bottom:12px}@media(max-width:1150px){main{grid-template-columns:1fr}.preview{overflow:auto}}@media(max-width:680px){header{position:static}.tabs{position:static}.actions{width:100%}main{display:block;padding:0 8px;margin:8px auto}.workspace{width:100%;max-width:100%}.row,.row3,.cfg,.detailcfg,.totalcfg{grid-template-columns:minmax(0,1fr)}.card{padding:12px;overflow:hidden}.preview,#preview{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}.previewTitle{margin:8px 0}.paper{display:block;width:100%;max-width:100%;min-width:0;min-height:auto;aspect-ratio:210/297;margin:0 0 12px 0;padding:5.7vw 6.6vw;box-shadow:0 2px 10px #0002;font-size:clamp(6px,2.15vw,10px);transform:none}.paper>*{max-width:100%;min-width:0}.cHead{grid-template-columns:12vw minmax(0,1fr) 12vw;min-height:14vw}.logo{max-width:11vw;max-height:11vw}.cname{font-size:clamp(9px,3.5vw,16px);overflow-wrap:anywhere}.cline{overflow-wrap:anywhere}.cfields{column-gap:8px;row-gap:1px}.doctitle{font-size:clamp(8px,2.8vw,12px);margin:1vw 0 2vw;overflow-wrap:anywhere}.info{table-layout:fixed;width:100%;max-width:100%}.info .lab{width:21vw}.info td{padding:.5vw;overflow-wrap:anywhere}.docTable{width:100%;max-width:100%;min-width:0}.docTable th,.docTable td{padding:.7vw}.notes{margin-top:1.5vw;overflow-wrap:anywhere}.totals{width:44vw;max-width:100%;margin-top:2vw}.ack{margin-top:2vw;padding-top:1.2vw}.siggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:1.5vw}.sig,.sigtitle{min-width:0;overflow-wrap:anywhere}.sig{min-height:16vw}.sigtitle{min-height:5vw}.sigline{margin-top:7vw}.footer{left:6.6vw;right:6.6vw;bottom:2vw;font-size:clamp(5px,1.7vw,8px);min-width:0}.tabs{top:96px}}@media print{body{background:#fff}header,.tabs,.workspace,.previewTitle{display:none!important}main{display:block;max-width:none;margin:0;padding:0}.paper{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:297mm;break-after:page;page-break-after:always}.paper:last-child{break-after:auto;page-break-after:auto}}
+<style id="printPaperRule">@page{size:A4 portrait;margin:0}.layout-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.layout-panel{min-width:0;display:flex;flex-direction:column;gap:8px;padding:10px;background:#f8fafc;border:1px solid #ddd;border-radius:8px}.layout-block{background:white;border:1px solid #ddd;border-radius:6px;padding:8px;min-width:0}.layout-block textarea{margin:6px 0}.flex-layout{display:grid;width:100%;align-items:start;gap:4mm}.flex-layout.cHead{min-height:0;grid-template-columns:unset}.flex-layout>div{overflow-wrap:anywhere}.layout-preserve{white-space:pre-wrap;overflow-wrap:anywhere}.footer-layout{font-size:9px;width:100%}.paper .footer{display:block}
+.panel-editor{min-height:135px;font-family:'Courier New',monospace;white-space:pre-wrap;resize:vertical;tab-size:4} .layout-panel{min-width:0} .layout-preserve{white-space:pre-wrap;overflow-wrap:anywhere}
+.shortcode-line{display:block;min-height:1em;white-space:pre-wrap;overflow-wrap:anywhere}.shortcode-line .logo{vertical-align:middle}
+.panel-inline-tools{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0}.panel-inline-tools button{min-width:34px}
 </style>
-</head>
-<body>
+<style>
+*{box-sizing:border-box}html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;font-family:Arial,sans-serif;background:#eef2f6;color:#111827}header{position:sticky;top:0;z-index:20;background:#111827;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}h1{font-size:22px;margin:0}.sub{font-size:12px;color:#cbd5e1}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.filebtn{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 11px;font-weight:700;cursor:pointer}.filebtn input{display:none}.primary{background:#2563eb;color:#fff;border-color:#2563eb}.tabs{position:sticky;top:64px;z-index:19;background:#fff;border-bottom:1px solid #d9e0e7;padding:8px 12px;display:flex;gap:6px;overflow:auto}.tab{border:0;background:transparent;color:#475569}.tab.active{background:#111827;color:#fff}main{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:16px;max-width:1500px;margin:16px auto;padding:0 16px 30px}.workspace,.preview,.panel,.card{min-width:0}.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:14px;margin-bottom:12px}.card h2{font-size:15px;margin:0 0 10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#334155;min-width:0}input,select,textarea{font:inherit;width:100%;max-width:100%;min-width:0;padding:8px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{font-size:12px;color:#64748b;font-weight:400}.stack{display:flex;flex-direction:column;gap:8px}.cfg>*{min-width:0}.detailcfg>*{min-width:0}.totalcfg>*{min-width:0}.cfg{display:grid;grid-template-columns:1fr 1.5fr .8fr .75fr auto auto auto;gap:8px;align-items:end;border:1px solid #e2e8f0;background:#f8fafc;border-radius:9px;padding:8px}.detailcfg{display:grid;grid-template-columns:1.2fr .9fr .9fr auto auto auto;gap:8px;align-items:end;border:1px solid #e2e8f0;background:#f8fafc;border-radius:9px;padding:8px}.totalcfg{display:grid;grid-template-columns:1.1fr .8fr .8fr .8fr auto;gap:8px;align-items:end;border:1px solid #e2e8f0;background:#f8fafc;border-radius:9px;padding:8px}.presetbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}.info .value{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;line-height:1.35}.small{font-size:12px;padding:6px 8px}.draglist{display:flex;flex-direction:column;gap:7px}.dragcol>*{min-width:0}.dragcol{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:9px 10px;border:1px solid #dbe3ea;border-radius:9px;background:#f8fafc;cursor:grab}.dragcol.dragging{opacity:.45}.draghandle{font-size:18px;color:#64748b;user-select:none}.dragcol .key{font-size:11px;color:#64748b}.danger{color:#b91c1c;border-color:#fecaca}.tblwrap{overflow:auto}.editTable{width:100%;border-collapse:collapse;min-width:620px}.editTable th,.editTable td{border:1px solid #dce2e8;padding:5px}.editTable th{background:#f8fafc;font-size:11px;text-align:left}.editTable input{border:0;padding:6px;background:transparent}.trash{border:0;background:transparent;color:#b91c1c;padding:4px}.previewTitle{display:flex;justify-content:space-between;margin:0 4px 8px}.paper{display:flex;flex-direction:column;width:210mm;min-height:297mm;background:#fff;margin:0 auto 18px;padding:12mm 14mm 19mm;box-shadow:0 4px 18px #0002;position:relative;color:#111;font-size:11px;font-family:var(--font-body,Arial,sans-serif)}.cHead{font-family:var(--font-header,Arial,sans-serif);display:grid;grid-template-columns:26mm 1fr 26mm;align-items:start;text-align:center;min-height:30mm}.logo{max-width:23mm;max-height:23mm;object-fit:contain}.cname{font-size:20px;font-weight:800}.cline{line-height:1.35;margin-top:3px}.cfields{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;column-gap:14px;row-gap:2px;margin-top:3px}.cfield{min-width:0;overflow-wrap:anywhere}.cfield.half{flex:0 1 auto}.cfield.full{flex:0 0 100%;width:100%}.doctitle{font-family:var(--font-title,Arial,sans-serif);text-align:center;font-size:13px;font-weight:800;text-decoration:underline;margin:5px 0 13px}.info{font-family:var(--font-body,Arial,sans-serif);width:100%;border-collapse:collapse;margin-bottom:9px}.info td{padding:2px 3px;vertical-align:top}.info .lab{width:29mm;font-weight:700}.info .colon{width:3mm}.docTable{font-family:var(--font-items,Arial,sans-serif);width:100%;border-collapse:collapse;table-layout:fixed}.docTable th{border:1px solid #555;padding:4px;text-align:center}.docTable td{border-right:1px solid #555;padding:5px 6px;vertical-align:top;overflow-wrap:anywhere}.docTable td:first-child{border-left:1px solid #555}.docTable tbody tr:last-child td{border-bottom:1px solid #555}.num{text-align:right}.docTable td.item-number{text-align:center}.notes{font-family:var(--font-body,Arial,sans-serif);white-space:pre-wrap;line-height:1.45;margin-top:8px}.document-terms{font-family:var(--font-body,Arial,sans-serif);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;line-height:1.4;margin-top:10px}.totals{font-family:var(--font-body,Arial,sans-serif);width:78mm;margin:10px 0 0 auto;border-collapse:collapse}.totals td{padding:3px 4px}.totals td:last-child{text-align:right}.totals .grand{border-top:1px solid #333;font-weight:800}.ack{font-family:var(--font-body,Arial,sans-serif);border-top:0;margin-top:auto;margin-bottom:5mm;padding-top:8px;flex-shrink:0}.siggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:10px}.sig{min-height:35mm}.sigtitle{font-weight:700;min-height:12mm;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}.sigline{margin-top:18mm;border-top:1px solid #555;padding-top:3px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;line-height:1.35}.footer{font-family:var(--font-footer,Arial,sans-serif);position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#555}.notice{background:#fff7df;border:1px solid #f2d58b;border-radius:10px;padding:12px;font-size:12px;margin-bottom:12px}@media(max-width:1150px){main{grid-template-columns:1fr}.preview{overflow:auto}}@media(max-width:680px){header{position:static}.tabs{position:static}.actions{width:100%}main{display:block;padding:0 8px;margin:8px auto}.workspace{width:100%;max-width:100%}.row,.row3,.cfg,.detailcfg,.totalcfg{grid-template-columns:minmax(0,1fr)}.card{padding:12px;overflow:hidden}.preview,#preview{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}.previewTitle{margin:8px 0}.paper{display:flex;width:100%;max-width:100%;min-width:0;min-height:auto;aspect-ratio:210/297;margin:0 0 12px 0;padding:5.7vw 6.6vw 9vw;box-shadow:0 2px 10px #0002;font-size:clamp(6px,2.15vw,10px);transform:none}.paper>*{max-width:100%;min-width:0}.cHead{grid-template-columns:12vw minmax(0,1fr) 12vw;min-height:14vw}.logo{max-width:11vw;max-height:11vw}.cname{font-size:clamp(9px,3.5vw,16px);overflow-wrap:anywhere}.cline{overflow-wrap:anywhere}.cfields{column-gap:8px;row-gap:1px}.doctitle{font-size:clamp(8px,2.8vw,12px);margin:1vw 0 2vw;overflow-wrap:anywhere}.info{table-layout:fixed;width:100%;max-width:100%}.info .lab{width:21vw}.info td{padding:.5vw;overflow-wrap:anywhere}.docTable{width:100%;max-width:100%;min-width:0}.docTable th,.docTable td{padding:.7vw}.notes{margin-top:1.5vw;overflow-wrap:anywhere}.totals{width:44vw;max-width:100%;margin-top:2vw}.ack{margin-top:auto;margin-bottom:2vw;padding-top:1.2vw}.siggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:1.5vw}.sig,.sigtitle{min-width:0;overflow-wrap:anywhere}.sig{min-height:16vw}.sigtitle{min-height:5vw}.sigline{margin-top:7vw}.footer{left:6.6vw;right:6.6vw;bottom:2vw;font-size:clamp(5px,1.7vw,8px);min-width:0}.tabs{top:96px}}@media print{body{background:#fff}header,.tabs,.workspace,.previewTitle{display:none!important}main{display:block;max-width:none;margin:0;padding:0}.paper{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:297mm;break-after:page;page-break-after:always}.paper:last-child{break-after:auto;page-break-after:auto}}
+
+.cloud-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding:12px 0;flex-wrap:wrap}.cloud-entry .actions{align-items:center}.cloud-entry select{width:auto;min-width:100px}.cloud-entry button{white-space:nowrap}
+#sig1,#sig2,#sig3,#sigName1,#sigName2,#sigName3,#companyInfo,#companyFooter{font-family:'Courier New',monospace;white-space:pre-wrap;tab-size:4;line-height:1.5} .siggrid .sig{min-width:0} .footer span{white-space:pre-wrap!important;overflow-wrap:anywhere;tab-size:4}
+.fullDivider{width:100%;flex:0 0 auto;border-top:1px solid #777;margin:4mm 0 5mm} .ack{border-top:none!important} 
+.pagination-measure{position:absolute;left:-100000px;top:0;width:210mm;visibility:hidden;pointer-events:none}.pagination-measure .paper{display:flex!important;width:var(--page-w)!important;height:var(--page-h)!important;min-height:var(--page-h)!important;aspect-ratio:auto!important;padding:var(--page-m)!important;margin:0!important;font-size:11px!important;box-shadow:none!important}.pagination-measure .cHead{grid-template-columns:26mm 1fr 26mm!important;min-height:30mm!important}.pagination-measure .footer{left:var(--page-m)!important;right:var(--page-m)!important;bottom:5mm!important} .paper .docTable tbody tr{break-inside:avoid;page-break-inside:avoid}
+@media (min-width:681px){.paper{width:var(--page-w,210mm);min-height:var(--page-h,297mm);height:var(--page-h,297mm);padding:var(--page-m,15mm)}}
+.paper .footer{left:var(--page-m,15mm);right:var(--page-m,15mm);bottom:5mm}
+@media print{html,body{width:auto!important;overflow:visible!important}main,.preview,#preview{display:block!important;width:100%!important;max-width:none!important;overflow:visible!important}.paper{display:flex!important;box-sizing:border-box!important;width:var(--page-w,210mm)!important;height:calc(var(--page-h,297mm) - 1mm)!important;min-height:0!important;max-height:calc(var(--page-h,297mm) - 1mm)!important;padding:var(--page-m,15mm)!important;margin:0!important;box-shadow:none!important;aspect-ratio:auto!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important}.paper:last-child{break-after:auto!important;page-break-after:auto!important}}
+.soc-table th{background:transparent!important;color:#000!important}.soc-table td.soc-description{white-space:pre-wrap;line-height:1.55;min-height:30mm}.soc-table td.soc-amount{vertical-align:middle;text-align:right}.soc-table td.soc-item{vertical-align:top}.editTable .soc-description{width:100%;min-width:240px;resize:vertical;white-space:pre-wrap;line-height:1.5;font:inherit;border:0;background:transparent;padding:6px}.paper mark{background:#fff176;color:inherit;print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper strong{font-weight:700}
+@media screen {#docMain{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:1800px;align-items:start}#docMain>.preview{display:block!important;position:static!important;visibility:visible!important;width:100%;min-width:0;overflow:hidden}#docMain:not(.on-workspace-tab){display:block!important}#docMain:not(.on-workspace-tab)>.preview{display:none!important}}
+@media screen and (max-width:1099px){#docMain{display:block!important}#docMain>.preview{margin-top:16px}}
+#preview>.paper,.pagination-measure>.paper{width:var(--page-w,210mm)!important;height:var(--page-h,297mm)!important;min-height:var(--page-h,297mm)!important;max-width:none!important;aspect-ratio:auto!important;padding:var(--page-m,15mm)!important;font-size:11px!important;margin:0 auto 18px;flex-shrink:0}
+.paper .flex-layout.cHead,.pagination-measure .flex-layout.cHead{min-height:0!important;grid-template-columns:unset}.paper .info .lab{width:29mm}.paper .info td{padding:2px 3px}.paper .docTable th,.paper .docTable td{padding:5px 6px}.paper .doctitle{font-size:13px;margin:5px 0 13px}.paper .totals{width:78mm;margin:10px 0 0 auto}.paper .siggrid{gap:13px;margin-top:10px}.paper .sig{min-height:35mm}.paper .sigtitle{min-height:12mm}.paper .sigline{margin-top:18mm}.paper .ack{margin-bottom:5mm;padding-top:8px}.paper .footer{left:var(--page-m,15mm);right:var(--page-m,15mm);bottom:5mm;font-size:9px}.paper .notes{margin-top:8px}.paper>*{flex-shrink:0}
+@media print{#preview>.paper{zoom:1!important;margin:0!important;height:calc(var(--page-h,297mm) - 1mm)!important;min-height:0!important}#docMain>.preview{display:block!important}}
+[hidden]{display:none!important}
+</style></head><body>
 <header><div><h1>DocFac</h1><div class="sub">Flexible business document generator</div></div><div class="actions"><button id="newBtn">New</button><label class="filebtn">Open<input id="openFile" type="file" accept=".json,application/json"></label><button id="saveBtn">Save File</button><button id="pdfBtn" class="primary">Export PDF</button></div></header>
-<nav class="tabs"><button class="tab active" data-tab="create">Create</button><button class="tab" data-tab="company">Business Profiles</button><button class="tab" data-tab="template">Doc Template Settings</button><button class="tab" data-tab="backup">Backup / Restore</button></nav>
-<main>
-<section class="workspace">
-<section id="create" class="panel active">
+<nav class="tabs"><button class="tab active" data-tab="create">Create</button><button class="tab" data-tab="company">Business Profiles</button><button class="tab" data-tab="global">Placeholders</button><button class="tab" data-tab="template">Doc Template Settings</button><button class="tab" data-tab="backup">Backup / Restore</button></nav>
+<main id="docMain" class="on-workspace-tab"><section class="workspace"><section id="create" class="panel active">
 <div class="card"><div class="row3"><label>Business Profile<select id="businessProfile"></select></label><label>Document Type<select id="docType"></select></label><label>Document Title<input id="docTitle"></label></div></div>
-<div class="card"><h2>Document Details</h2><div id="docFields" class="stack"></div></div>
+<div class="card"><div class="row" style="margin-top:10px"><label>Document Currency<select id="docCurrency"></select></label><div class="muted" style="align-self:end">Currencies available for the selected business profile</div></div></div>
+<div class="card"><div class="between"><strong>Text formatting</strong><div class="actions" id="docFormatting"><button type="button" class="small" data-doc-format="**"><b>B</b> Bold</button><button type="button" class="small" data-doc-format="=="><span style="background:#fff176;color:#111">Highlight</span></button></div></div><p class="muted">Select words in a detail, description, notes or terms field, then click a formatting button. Click again on the same selection to remove formatting. Formatting appears in preview and PDF.</p></div><div class="card"><h2>Document Details</h2><div id="docFields" class="stack"></div></div>
 <div class="card"><div class="between"><h2>Items</h2><button id="addItem" class="small">+ Add Row</button></div><div class="tblwrap"><table id="items" class="editTable"></table></div></div>
-<div class="card"><h2>Notes / Delivery Info</h2><textarea id="notes" rows="4"></textarea></div>
+<div class="card"><h2>Notes</h2><textarea id="documentNotes" rows="3" placeholder="Optional document notes"></textarea></div><div class="card"><h2>Terms &amp; Conditions</h2><p class="muted">Select a saved template for this business, or edit these terms for this document. Editing the document does not change the saved template.</p><div class="row" style="align-items:end;margin-bottom:8px"><label>Saved Terms Template<select id="termsTemplateSelect"><option value="">No template</option></select></label><div class="actions"><button type="button" id="termsSaveNew" class="small">+ Save as New Template</button><button type="button" id="termsUpdate" class="small">Update Template</button><button type="button" id="termsDelete" class="small danger">Delete Template</button></div></div><p id="termsTemplateStatus" class="muted" role="status"></p><textarea id="documentTerms" rows="10" spellcheck="true" style="white-space:pre-wrap;tab-size:4;font-family:monospace"></textarea></div><div class="card"><h2>Signature / Acknowledgement</h2><div class="muted" style="margin-bottom:8px">Select the signature blocks required for this document. Leave all unchecked for no signatures.</div><div class="row3"><div><label class="check"><input id="sig1On" type="checkbox"> Include Block 1</label><label>Block 1<textarea id="sig1" rows="3"></textarea></label><label style="margin-top:8px">Text below line (optional)<textarea id="sigName1" rows="2" placeholder="Leave blank for Signature / Name"></textarea></label></div><div><label class="check"><input id="sig2On" type="checkbox"> Include Block 2</label><label>Block 2<textarea id="sig2" rows="3"></textarea></label><label style="margin-top:8px">Text below line (optional)<textarea id="sigName2" rows="2" placeholder="Leave blank for Signature / Name"></textarea></label></div><div><label class="check"><input id="sig3On" type="checkbox"> Include Block 3</label><label>Block 3<textarea id="sig3" rows="3"></textarea></label><label style="margin-top:8px">Text below line (optional)<textarea id="sigName3" rows="2" placeholder="Leave blank for Signature / Name"></textarea></label></div></div></div><div class="card"><h2>Footer</h2><label class="check"><input type="checkbox" id="documentFooterEnabled"> Include footer</label><p class="muted">Footer content and layout belong to this document only. Edit the text or leave the footer unchecked when not required.</p><div id="documentFooterOptions"><label>Footer text (used by {footerText})<textarea id="documentFooterText" rows="3"></textarea></label><div id="footerLayoutControls"></div></div></div>
 </section>
 <section id="company" class="panel">
-<div class="card"><div class="between"><h2>Business Profiles</h2><span class="muted">Each business keeps its own document settings.</span></div><div class="row"><label>Current Business<select id="companyProfile"></select></label><div class="actions" style="align-items:end"><button id="newProfile" class="small">+ New</button><button id="duplicateProfile" class="small">Duplicate</button><button id="deleteProfile" class="danger small">Delete</button></div></div></div>
-<div class="card"><h2>Company Header</h2><div class="row"><label>Company Name<input id="companyName"></label><label>Logo<input id="logoFile" type="file" accept="image/*"></label></div><div style="margin-top:8px"><button id="removeLogo" class="small">Remove Logo</button></div></div>
-<div class="card"><h2>Company Information</h2><div class="muted" style="margin-bottom:8px">Type exactly what should appear under the company name. Multiple lines, blank lines and spaces are preserved in the document and PDF.</div><textarea id="companyInfo" rows="7" spellcheck="false" style="min-height:170px;white-space:pre-wrap" placeholder="Registration No.: 123456-A&#10;Address line 1&#10;Tel: 123          Fax: 456"></textarea></div>
-<div class="card"><h2>Footer Text</h2><textarea id="companyFooter" rows="3"></textarea></div>
+<div class="card"><div class="between"><h2>Business Profile</h2><span class="muted">Each business has independent company details, headers, templates, and saved documents.</span></div><div class="row"><label>Current Business<select id="companyProfile"></select></label><div class="actions" style="align-items:end"><button type="button" id="createBusiness" class="small primary">+ Add Business</button><button type="button" id="duplicateProfile" class="small">Duplicate</button><button type="button" id="deleteProfile" class="danger small">Delete Selected Business</button></div></div><p id="businessSetupStatus" class="muted">Each new business starts with blank company identity and separate settings. Export settings before deleting a business.</p></div>
+<div class="card"><h2>Currencies</h2><p class="muted">Set allowed currencies for this business. The default is selected for new documents; saved documents retain their selected currency.</p><div id="currencySettings"></div><div class="row"><label>Currency code (e.g. USD)<input id="newCurrencyCode" maxlength="3" placeholder="USD"></label><label>Display symbol (e.g. US$)<input id="newCurrencySymbol" placeholder="US$"></label></div><p><button type="button" id="addCurrency" class="small">+ Add Currency</button></p></div>
+<div class="card"><h2>Business Identity</h2><p class="muted">Shared company details used by all documents. Enter the company name once here.</p><div class="row"><label>Company Name<input id="companyName"></label><label>Logo<input id="logoFile" type="file" accept="image/*"></label><span id="logoSyncStatus" class="muted" role="status">Logo is saved in this browser.</span></div><div style="margin-top:8px"><button id="removeLogo" class="small">Remove Logo</button></div></div>
+
+<div class="card"><h2>Company Details</h2><div class="muted" style="margin-bottom:8px">Registration number, address, telephone, website and other details only. Do not repeat the company name; documents use the Business Identity name automatically. Formatting and line breaks are preserved.</div><div class="panel-inline-tools"><button type="button" class="small" data-company-format="bold">B</button><button type="button" class="small" data-company-format="italic">I</button><button type="button" class="small" data-company-format="underline">U</button><button type="button" class="small" data-company-format="size">Size</button><button type="button" class="small" data-company-format="font">Font</button></div><textarea id="companyInfo" rows="7" spellcheck="false" style="min-height:170px;white-space:pre-wrap" placeholder="Registration No.: 123456-A&#10;Address line 1&#10;Tel: 123          Fax: 456"></textarea></div>
+<div class="card"><h2>Default Footer Text</h2><p class="muted">Starting text for new documents only. Edit the actual footer in the document form.</p><textarea id="companyFooter" rows="3"></textarea></div>
 </section>
+<section id="global" class="panel"><div class="card"><h2>Reusable Placeholders</h2><p class="muted">Define a name and text once, then insert {name} in any header or footer panel. Placeholders belong to the selected business profile. Built-in: {logo}, {companyName}, {companyname}, {companyInfo}, {doctype}, {docno}, {docdate}, {page}. </p><div id="globalPlaceholders"></div><div class="row"><label>Placeholder name<input id="newPlaceholderKey" placeholder="tagline" pattern="[a-zA-Z][a-zA-Z0-9_]*"></label><label>Reusable text<textarea id="newPlaceholderValue" rows="3" placeholder="Delivering Reliability Beneath the Surface"></textarea></label></div><button type="button" id="addPlaceholder">+ Add Placeholder</button></div></section>
 <section id="template" class="panel">
+<div class="card"><h2>Shared Custom Document Header</h2><p class="muted">This layout belongs to the selected Business Profile and applies to <strong>all custom document types</strong> for that business (Quotation, Invoice, Delivery Order, etc.). It is independent of document content. Only inserted shortcodes such as {logo}, {companyName} and {companyInfo} appear on the document.</p><p class="muted" id="customLayoutSaveStatus" role="status">Changes save automatically.</p></div>
+<div class="card"><h2>Header Layout</h2><p class="muted">Choose full width, two columns or three columns. Add, move and remove content in each panel.</p><div id="headerLayoutControls"></div></div>
+
 <div class="card"><h2>Current Document Settings</h2><div class="muted" style="margin-bottom:8px">Business Profile → Document → Template Settings. Each business keeps its own version of every document template.</div><div class="row3"><label>Business Profile<select id="tplBusinessProfile"></select></label><label>Type<select id="tplType"></select></label><label>Title<input id="tplTitle"></label></div></div>
 <div class="card"><div class="between"><h2>Document Details Fields</h2><button id="addDetailField" class="small">+ Add Field</button></div><div class="muted" style="margin-bottom:8px">Document detail fields are shown one per line and aligned left. Core keys are predefined. Address is multi-line. Any added field uses extra_001, extra_002, etc. Keys are locked so saved JSON documents stay consistent.</div><div id="detailFieldsSetup" class="stack"></div></div>
+<div class="card"><h2>Page Setup</h2><div class="muted">Applies to preview and exported PDF. In the browser print dialog choose the same paper size, and margins: None.</div><div class="row"><label>Paper size<select id="paperSize"><option value="A4">A4 (210 × 297 mm)</option><option value="Letter">US Letter (216 × 279 mm)</option></select></label><label>Margins<select id="pageMargins"><option value="standard">Standard (15 mm)</option><option value="narrow">Narrow (8 mm)</option></select></label></div></div>
+<div class="card"><h2>Full-width Divider</h2><div class="muted" style="margin-bottom:8px">Optional horizontal rule across the document body. Signature blocks have no full-width rule.</div><label>Divider position<select id="dividerPosition"><option value="none">No divider</option><option value="header">Below company header</option><option value="title">Below document title</option></select></label></div>
 <div class="card"><h2>Fonts</h2><div class="muted" style="margin-bottom:8px">Choose common system fonts for different document sections. These are also used when printing to PDF.</div><div class="row3"><label>Company Header<select id="fontHeader"></select></label><label>Document Title<select id="fontTitle"></select></label><label>Details / Body<select id="fontBody"></select></label><label>Item Table<select id="fontItems"></select></label><label>Footer<select id="fontFooter"></select></label></div></div>
 <div class="card"><div class="between"><h2>Column Order</h2><span class="muted">Drag to rearrange</span></div><div class="muted" style="margin-bottom:8px">The order here is used in the editor, preview and PDF.</div><div id="columnOrder" class="draglist"></div></div>
 <div class="card"><div class="between"><h2>Totals</h2><label class="check"><input id="subtotalOn" type="checkbox"> Show subtotal</label></div><div class="muted">Add as many additions or deductions as needed. Percentage adjustments are calculated in order from the running balance.</div><div class="presetbar"><button type="button" class="small" data-totalpreset="tax">+ Tax</button><button type="button" class="small" data-totalpreset="charge">+ Charge</button><button type="button" class="small" data-totalpreset="discount">+ Discount</button><button type="button" class="small" id="addTotalLine">+ Custom</button></div><div id="totalAdjustments" class="stack"></div></div>
-<div class="card"><h2>Signature / Acknowledgement</h2><div class="muted" style="margin-bottom:8px">Enable only the signature blocks needed for this document.</div><div class="row3"><div><label class="check"><input id="sig1On" type="checkbox"> Show Block 1</label><label>Block 1<textarea id="sig1" rows="3"></textarea></label><label style="margin-top:8px">Text below line (optional)<textarea id="sigName1" rows="2" placeholder="Leave blank for Signature / Name"></textarea></label></div><div><label class="check"><input id="sig2On" type="checkbox"> Show Block 2</label><label>Block 2<textarea id="sig2" rows="3"></textarea></label><label style="margin-top:8px">Text below line (optional)<textarea id="sigName2" rows="2" placeholder="Leave blank for Signature / Name"></textarea></label></div><div><label class="check"><input id="sig3On" type="checkbox"> Show Block 3</label><label>Block 3<textarea id="sig3" rows="3"></textarea></label><label style="margin-top:8px">Text below line (optional)<textarea id="sigName3" rows="2" placeholder="Leave blank for Signature / Name"></textarea></label></div></div></div>
+
 </section>
 <section id="backup" class="panel"><div class="notice">Business profiles and each profile’s document settings are stored in this browser. Save important documents as DocFac JSON files so they can be reopened and edited later.</div><div class="card"><h2>Settings Backup</h2><div class="actions"><button id="exportSettings">Export Settings</button><label class="filebtn">Import Settings<input id="importSettings" type="file" accept=".json,application/json"></label><button id="resetBtn" class="danger">Reset App</button></div></div></section>
 </section>
 <aside class="preview"><div class="previewTitle"><strong>Preview</strong><span id="pageCount" class="muted"></span></div><div id="preview"></div></aside>
 </main>
 <script>
-const KEY='docfac.settings.v1',clone=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),money=n=>Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),uid=()=>Math.random().toString(36).slice(2,8);
-const defaults={fonts:{header:'Arial, sans-serif',title:'Arial, sans-serif',body:'Arial, sans-serif',items:'Arial, sans-serif',footer:'Arial, sans-serif'},company:{name:'Sample Company Sdn Bhd',logo:'',fields:[{label:'Registration No.',value:'SAMPLE0001',place:'header',layout:'half'},{label:'Address',value:'Sample Address Line 1\nSample Address Line 2\nSample Address Line 3',place:'header',layout:'full'},{label:'Tel',value:'SAMPLE0002',place:'header',layout:'half'},{label:'Email',value:'sample@noagrp.github',place:'header',layout:'half'}],footer:''},templates:{
+const KEY='docfac.settings.v1',clone=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),money=n=>Number(String(n??0).replace(/,/g,'')||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),uid=()=>Math.random().toString(36).slice(2,8);
+const defaults={fonts:{header:'Arial, sans-serif',title:'Arial, sans-serif',body:'Arial, sans-serif',items:'Arial, sans-serif',footer:'Arial, sans-serif'},company:{name:'',logo:'',fields:[{label:'Registration No.',value:'',place:'header',layout:'half'},{label:'Address',value:'',place:'header',layout:'full'},{label:'Tel',value:'',place:'header',layout:'half'},{label:'Email',value:'',place:'header',layout:'half'}],footer:''},templates:{
 'Quotation':{family:'commercial',title:'QUOTATION',fields:[['customer','Customer','multiline','half'],['address','Address','multiline','full'],['docno','Quotation No.','text','half'],['date','Date','text','half'],['terms','Validity / Terms','text','half']],columns:[['item','Item','number',8],['description','Description','text',42],['qty','Qty','number',10],['unit_price','Unit Price','number',18],['amount','Amount','formula',22]],subtotal:true,sig:false,sigEnabled:[false,false,false],sigs:['','',''],sigNames:['','',''],adjustments:[]},
 'Invoice':{family:'commercial',title:'INVOICE',fields:[['customer','Bill To','multiline','half'],['address','Address','multiline','full'],['docno','Invoice No.','text','half'],['date','Date','text','half'],['terms','Terms','text','half']],columns:[['item','Item','number',8],['description','Description','text',42],['qty','Qty','number',10],['unit_price','Unit Price','number',18],['amount','Amount','formula',22]],subtotal:true,sig:false,sigEnabled:[false,false,false],sigs:['','',''],sigNames:['','',''],adjustments:[]},
+'Statement of Claim':{family:'commercial',title:'STATEMENT OF CLAIM',fields:[['customer','Claim To','multiline','half'],['address','Address','multiline','full'],['docno','SOC Reference No.','text','half'],['date','Date','text','half'],['claimno','Claim No.','text','half'],['project','Project / Contract','text','half'],['ref','PO / Contract Ref.','text','half'],['claimfrom','Claim Period From','text','half'],['claimto','Claim Period To','text','half']],columns:[['item','NO.','number',4],['description','DESCRIPTION','text',77],['amount','TOTAL','number',19]],subtotal:true,socTotalsRestored:true,sig:true,sigEnabled:[true,false,true],sigs:['Prepared by','','Acknowledged by'],sigNames:['','',''],adjustments:[]},
 'Purchase Order':{family:'commercial',title:'PURCHASE ORDER',fields:[['supplier','Supplier','multiline','half'],['address','Address','multiline','full'],['docno','PO No.','text','half'],['date','Date','text','half'],['ref','Reference','text','half']],columns:[['item','Item','number',8],['description','Description','text',42],['qty','Qty','number',10],['unit_price','Unit Price','number',18],['amount','Amount','formula',22]],subtotal:true,sig:false,sigEnabled:[false,false,false],sigs:['','',''],sigNames:['','',''],adjustments:[]},
 'Delivery Order':{family:'movement',title:'DELIVERY ORDER',fields:[['customer','M/s','multiline','half'],['address','Address','multiline','full'],['docno','Delivery No.','text','half'],['date','Date','text','half'],['orderno','Order No.','text','half']],columns:[['item','Item','number',10],['qty','Quantity','text',17],['description','Description','text',73]],subtotal:false,sig:true,sigEnabled:[true,true,true],sigs:['Received by,\nCustomer / Recipient','Delivered by,\nTransport / Driver','Prepared by,\nSample Company Sdn Bhd'],sigNames:['','',''],adjustments:[]},
 'Receiving Note':{family:'movement',title:'GOODS RECEIVED NOTE',fields:[['supplier','Received From','multiline','half'],['address','Address','multiline','full'],['docno','GRN No.','text','half'],['date','Date','text','half'],['ref','PO / DO Ref.','text','half']],columns:[['item','Item','number',10],['qty','Quantity','text',17],['description','Description','text',73]],subtotal:false,sig:true,sigEnabled:[true,true,false],sigs:['Received / Checked by','Delivered by',''],sigNames:['','',''],adjustments:[]},
@@ -58,58 +84,143 @@ function migrateSettings(s){
     s={version:2,activeProfileId:p.id,profiles:[p]};
   }
   if(!s.activeProfileId||!s.profiles.some(p=>p.id===s.activeProfileId))s.activeProfileId=s.profiles[0].id;
+  if(s.globalPlaceholders){const original=s.profiles.find(p=>p.id===s.activeProfileId)||s.profiles[0];if(!original.globalPlaceholders)original.globalPlaceholders=clone(s.globalPlaceholders);if(s.presetPlaceholdersInitialized)original.presetPlaceholdersInitialized=true;delete s.globalPlaceholders;delete s.presetPlaceholdersInitialized;}
+  // Replace the previous individual preset headers with one header per Business Profile.
+  // Prefer the Rental (Qty 3) configuration already entered by the user.
+  if(s.presetHeaders){
+   const selected=s.profiles.find(p=>p.id===s.activeProfileId)||s.profiles[0];
+   const existing=s.presetHeaders.rental3||Object.values(s.presetHeaders).find(v=>v&&[v.logo,v.name,v.details].some(Boolean));
+   if(existing&&!selected.presetHeader)selected.presetHeader=clone(existing);
+   delete s.presetHeaders;
+  }
   return s
 }
 settings=migrateSettings(settings);
 function profile(){return settings.profiles.find(p=>p.id===settings.activeProfileId)||settings.profiles[0]}
-function profileLabel(p){return (p&&p.company&&p.company.name)||'Untitled Business'}
+function profileLabel(p){return (p&&p.company&&p.company.name)||'No Business Configured'}
 function nextProfileId(){let n=1,used=new Set(settings.profiles.map(p=>p.id));while(used.has('business_'+String(n).padStart(3,'0')))n++;return'business_'+String(n).padStart(3,'0')}
-const CORE_KEYS=new Set(['customer','supplier','party','address','docno','date','orderno','terms','ref','paymentref','reason','account']);function normalizeTemplateFields(t,values){let extra=1,map={};t.fields=(t.fields||[]).map(f=>{let old=String(f[0]||''),key=CORE_KEYS.has(old)?old:'';if(!key){do{key='extra_'+String(extra++).padStart(3,'0')}while((t.fields||[]).some(x=>x[0]===key))}map[old]=key;return[key,f[1],key==='address'?'multiline':(f[2]||'text'),'full']});if(values){let nv={};Object.entries(values).forEach(([k,v])=>nv[map[k]||k]=v);Object.keys(values).forEach(k=>delete values[k]);Object.assign(values,nv)}if(!Array.isArray(t.sigEnabled))t.sigEnabled=[!!t.sig,!!t.sig,!!t.sig];if(!Array.isArray(t.sigNames))t.sigNames=['','',''];if(!Array.isArray(t.adjustments)){t.adjustments=[];if(t.discount)t.adjustments.push({label:'Discount',operation:'subtract',mode:'percent',value:Number(t.discountRate||0)});if(t.tax)t.adjustments.push({label:t.taxLabel||'Tax',operation:'add',mode:'percent',value:Number(t.taxRate||0)});}return t}
+const CORE_KEYS=new Set(['customer','supplier','party','address','docno','date','orderno','terms','ref','paymentref','reason','account','claimno','project','claimfrom','claimto']);function normalizeTemplateFields(t,values){let extra=1,map={};t.fields=(t.fields||[]).map(f=>{let old=String(f[0]||''),key=CORE_KEYS.has(old)||/^extra_\d+$/.test(old)?old:'';if(!key){do{key='extra_'+String(extra++).padStart(3,'0')}while((t.fields||[]).some(x=>x[0]===key))}map[old]=key;return[key,f[1],key==='address'?'multiline':(f[2]||'text'),'full']});if(values){let nv={};Object.entries(values).forEach(([k,v])=>nv[map[k]||k]=v);Object.keys(values).forEach(k=>delete values[k]);Object.assign(values,nv)}if(!Array.isArray(t.sigEnabled))t.sigEnabled=[!!t.sig,!!t.sig,!!t.sig];if(!Array.isArray(t.sigNames))t.sigNames=['','',''];if(!Array.isArray(t.adjustments)){t.adjustments=[];if(t.discount)t.adjustments.push({label:'Discount',operation:'subtract',mode:'percent',value:Number(t.discountRate||0)});if(t.tax)t.adjustments.push({label:t.taxLabel||'Tax',operation:'add',mode:'percent',value:Number(t.taxRate||0)});}return t}
+const DEFAULT_CURRENCIES=[{code:'MYR',symbol:'RM'}];
+function normalizeCurrencies(company){
+  if(!Array.isArray(company.currencies)||!company.currencies.length)company.currencies=clone(DEFAULT_CURRENCIES);
+  company.currencies=company.currencies.filter(x=>x&&/^[A-Z]{3}$/.test(String(x.code||'').toUpperCase())).map(x=>({code:String(x.code).toUpperCase(),symbol:String(x.symbol||x.code).slice(0,12)}));
+  if(!company.currencies.length)company.currencies=clone(DEFAULT_CURRENCIES);
+  if(!company.currencies.some(x=>x.code===company.defaultCurrency))company.defaultCurrency=company.currencies[0].code;
+}
+function renderCurrencies(){
+ const co=profile().company;normalizeCurrencies(co);
+ currencySettings.innerHTML=co.currencies.map(x=>'<div class="cloud-entry"><span><strong>'+esc(x.code)+'</strong> · '+esc(x.symbol)+'</span><div class="actions"><label style="flex-direction:row;align-items:center"><input type="radio" name="defaultCurrency" data-default-currency="'+esc(x.code)+'" '+(co.defaultCurrency===x.code?'checked':'')+'> Default</label><button type="button" class="small danger" data-remove-currency="'+esc(x.code)+'" '+(co.currencies.length===1?'disabled':'')+'>Remove</button></div></div>').join('');
+}
+function documentCurrency(){
+ const co=profile().company;normalizeCurrencies(co);
+ const code=doc.currency||co.defaultCurrency;
+ return co.currencies.find(x=>x.code===code)||{code,symbol:doc.currencySymbol||code};
+}
+function renderDocCurrency(){
+ const co=profile().company;normalizeCurrencies(co);
+ let options=co.currencies.slice(), selected=documentCurrency();
+ if(!options.some(x=>x.code===selected.code))options.push(selected);
+ docCurrency.innerHTML=options.map(x=>'<option value="'+esc(x.code)+'" '+(x.code===selected.code?'selected':'')+'>'+esc(x.code)+' ('+esc(x.symbol)+')'+(co.currencies.some(v=>v.code===x.code)?'':' — saved document')+'</option>').join('');
+}
 function normalizeProfiles(){
   settings.profiles.forEach(p=>{
-    p.company=p.company||clone(defaults.company);p.company.fields=(p.company.fields||[]).map(f=>Object.assign({layout:String(f.label||'').trim().toLowerCase()==='address'?'full':'half'},f));
-    if(p.company.name==='SIN MATU SHIPYARD SDN. BHD.')p.company=clone(defaults.company);
+    p.company=p.company||clone(defaults.company);normalizeCurrencies(p.company);p.company.fields=(p.company.fields||[]).map(f=>Object.assign({layout:String(f.label||'').trim().toLowerCase()==='address'?'full':'half'},f));
+    // Preserve existing company information; never silently replace a configured business.
     p.fonts=Object.assign({},defaults.fonts,p.fonts||{});
     p.templates=Object.assign(clone(defaults.templates),p.templates||{});
     Object.values(p.templates).forEach(t=>normalizeTemplateFields(t));
+    const soc=p.templates['Statement of Claim'];if(soc?.columns?.some(c=>c[0]==='amount'&&c[2]==='formula')&&soc.columns.some(c=>c[0]==='unit_price'))soc.columns=clone(defaults.templates['Statement of Claim'].columns);
+    if(soc&&!soc.socTotalsRestored){soc.subtotal=true;soc.socTotalsRestored=true;}
   })
 }
 normalizeProfiles();
-function nextExtraKey(t){let used=new Set((t.fields||[]).map(f=>f[0]));for(let n=1;n<1000;n++){let k='extra_'+String(n).padStart(3,'0');if(!used.has(k))return k}return 'extra_'+Date.now()}function saveSettings(){localStorage.setItem(KEY,JSON.stringify(settings))}
+function nextExtraKey(t){let used=new Set((t.fields||[]).map(f=>f[0]));for(let n=1;n<1000;n++){let k='extra_'+String(n).padStart(3,'0');if(!used.has(k))return k}return 'extra_'+Date.now()}
+async function compactBusinessLogo(file){
+ const bitmap=await createImageBitmap(file);
+ try{
+  // Data URLs are stored with settings in Firestore; large originals can exceed its 1 MiB document limit.
+  const widths=[900,700,500,350],maxDataUrlLength=125000;
+  for(const side of widths){
+   const scale=Math.min(1,side/Math.max(bitmap.width,bitmap.height));
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+   for(const quality of [0.82,0.65,0.5]){
+    const webp=canvas.toDataURL('image/webp',quality);
+    if(webp.startsWith('data:image/webp;')&&webp.length<=maxDataUrlLength)return webp;
+   }
+   const png=canvas.toDataURL('image/png');
+   if(png.length<=maxDataUrlLength)return png;
+  }
+  throw Error('The logo is too complex to fit safely in browser settings. Try a simpler or smaller image.');
+ }finally{bitmap.close()}
+}
+function saveSettings(){try{localStorage.setItem(KEY,JSON.stringify(settings));const note=document.getElementById("customLayoutSaveStatus");if(note)note.textContent="Saved in this browser";}catch(e){alert("Unable to save browser settings. Export your settings as a backup.");}}
 function tpl(){return profile().templates[doc.type]}
 function blankRow(){let r={};tpl().columns.forEach(c=>r[c[0]]=c[0]==='item'?String(doc?.items?.length+1||1):'');return r}
-function switchProfile(id,preferredType){
+async function switchProfile(id,preferredType){if(!(await confirmDocumentChange())){renderSelectors();return;}
   if(!settings.profiles.some(p=>p.id===id))return;
   settings.activeProfileId=id;
   let types=Object.keys(profile().templates),type=profile().templates[preferredType]?preferredType:types[0];
   newDoc(type);refresh()
 }
-function makeProfile(copyCurrent){
+function makeProfile(copyCurrent=false){
   let name=prompt('Business profile name',copyCurrent?profileLabel(profile())+' Copy':'New Business');
   if(name===null)return;
   name=name.trim()||'Untitled Business';
   let p=copyCurrent?clone(profile()):{company:clone(defaults.company),fonts:clone(defaults.fonts),templates:clone(defaults.templates)};
   p.id=nextProfileId();p.company.name=name;
-  Object.values(p.templates).forEach(t=>normalizeTemplateFields(t));
+  normalizeCurrencies(p.company);Object.values(p.templates).forEach(t=>normalizeTemplateFields(t));
   settings.profiles.push(p);settings.activeProfileId=p.id;
   newDoc(Object.keys(p.templates)[0]);refresh()
 }
+function termsLibrary(){const p=profile();if(!Array.isArray(p.termsLibrary))p.termsLibrary=[];if(!p.defaultTermsByType)p.defaultTermsByType={};return p.termsLibrary}
+function saveDocumentFile(){const payload={kind:'DocFacDocument',profileId:settings.activeProfileId,profileName:profileLabel(profile()),doc:clone(doc),company:clone(profile().company),template:clone(tpl()),fonts:clone(profile().fonts),customLayouts:clone(profile().customLayouts||{}),globalPlaceholders:clone(globals())};download((doc.fieldValues.docno||doc.type).replace(/[^a-z0-9_-]+/gi,'-')+'.docfac.json',payload);markDocumentSaved();return true}
+function renderTermsTemplates(){
+ const list=termsLibrary(),picker=document.getElementById('termsTemplateSelect');
+ const selected=doc.termsTemplateId||'';
+ picker.innerHTML='<option value="">No template / custom terms</option>'+list.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>').join('');
+ picker.value=list.some(t=>t.id===selected)?selected:'';
+ const administrator=true;
+ for(const id of ['termsSaveNew','termsUpdate','termsDelete']){
+   const button=document.getElementById(id);if(button)button.hidden=!administrator;
+ }
+ document.getElementById('termsUpdate').disabled=!picker.value;
+ document.getElementById('termsDelete').disabled=!picker.value;
+}
+function termsStatus(message){document.getElementById('termsTemplateStatus').textContent=message}
+let cleanDocSnapshot=null;
+function documentSnapshot(){return JSON.stringify(doc)}
+function markDocumentSaved(){cleanDocSnapshot=documentSnapshot()}
+function hasUnsavedDocument(){return cleanDocSnapshot!==null&&documentSnapshot()!==cleanDocSnapshot}
+async function confirmDocumentChange(){
+ if(!hasUnsavedDocument())return true;
+ const choice=prompt('Unsaved changes. Type S to Save File, D to Discard changes, or C to Cancel.','S');
+ if(choice===null||choice.trim().toUpperCase()==='C')return false;
+ if(choice.trim().toUpperCase()==='S')return saveDocumentFile();
+ return choice.trim().toUpperCase()==='D';
+}
+window.addEventListener('beforeunload',event=>{if(hasUnsavedDocument()){event.preventDefault();event.returnValue=''}});
 function newDoc(type){
   let t=profile().templates[type],fv={};
   t.fields.forEach(f=>fv[f[0]]='');
   if('date'in fv)fv.date=new Date().toISOString().slice(0,10);
-  if('customer'in fv)fv.customer='Sample Customer Sdn Bhd';
-  if('supplier'in fv)fv.supplier='Sample Supplier Sdn Bhd';
-  if('party'in fv)fv.party=type==='Payment Voucher'?'Sample Payee':type==='Receipt Voucher'?'Sample Payer':'Sample Party';
-  if('address'in fv)fv.address='Sample Address Line 1\nSample Address Line 2\nSample Address Line 3';
-  const nos={'Quotation':'SAMPLE-QUO-0001','Invoice':'SAMPLE-INV-0001','Purchase Order':'SAMPLE-PO-0001','Delivery Order':'SAMPLE-DO-0001','Receiving Note':'SAMPLE-GRN-0001','Payment Voucher':'SAMPLE-PV-0001','Receipt Voucher':'SAMPLE-RV-0001','Credit Note':'SAMPLE-CN-0001','Debit Note':'SAMPLE-DN-0001','Journal Voucher':'SAMPLE-JV-0001'};
-  if('docno'in fv)fv.docno=nos[type]||'SAMPLE-0001';
-  if('orderno'in fv)fv.orderno='SAMPLE-PO-0001';
-  if('terms'in fv)fv.terms=type==='Quotation'?'30 Days Validity':'30 Days';
-  if('ref'in fv)fv.ref=type==='Receiving Note'?'SAMPLE-PO-0001':type==='Credit Note'||type==='Debit Note'?'SAMPLE-INV-0001':'SAMPLE-REF-0001';
-  if('paymentref'in fv)fv.paymentref='SAMPLE-BANK-REF';
-  if('reason'in fv)fv.reason='Sample reason / reference';
-  doc={kind:'DocFacDocument',version:1,type,title:t.title,fieldValues:fv,items:[],notes:''};
+  if('customer'in fv)fv.customer='';
+  if('supplier'in fv)fv.supplier='';
+  if('party'in fv)fv.party='';
+  if('address'in fv)fv.address='';
+  const nos={'Quotation':'','Invoice':'','Purchase Order':'','Delivery Order':'','Receiving Note':'','Payment Voucher':'','Receipt Voucher':'','Credit Note':'','Debit Note':'','Journal Voucher':''};
+  if('docno'in fv)fv.docno=nos[type]||'';
+  if('orderno'in fv)fv.orderno='';
+  if('terms'in fv)fv.terms='';
+  if('ref'in fv)fv.ref=type==='Receiving Note'?'':type==='Credit Note'||type==='Debit Note'?'':'';
+  if('paymentref'in fv)fv.paymentref='';
+  if('reason'in fv)fv.reason='';
+  const availableTerms=termsLibrary();
+  const selectedTermsId=profile().defaultTermsByType?.[type]||'';
+  const selectedTerms=availableTerms.find(t=>t.id===selectedTermsId);
+   doc={kind:'DocFacDocument',version:1,type,title:t.title,fieldValues:fv,items:[],notes:'',terms:selectedTerms?.text||'',termsTemplateId:selectedTerms?.id||'',currency:profile().company.defaultCurrency,currencySymbol:profile().company.currencies.find(x=>x.code===profile().company.defaultCurrency)?.symbol||'RM'};
   doc.items.push(blankRow());
   let r=doc.items[0];
   if('item'in r)r.item='1';
@@ -117,12 +228,17 @@ function newDoc(type){
   if('qty'in r)r.qty=type==='Delivery Order'||type==='Receiving Note'?'2 Sets':'2';
   if('unit_price'in r)r.unit_price='1250';
   if(type==='Payment Voucher'||type==='Receipt Voucher')r.amount='2500';
+  if(type==='Statement of Claim'){r.description='';r.amount='';doc.terms='';}
   if(type==='Journal Voucher'){r.account='SAMPLE-1000';r.description='Sample journal entry';r.debit='1000';r.credit=''}
+  documentSignatures();documentFooter();markDocumentSaved();
 }
-newDoc('Delivery Order');
-function computed(row,c){if(c[2]!=='formula')return row[c[0]]||'';if(c[0]==='amount')return Number(row.qty||0)*Number(row.unit_price||0);return 0}
-function rowIsMeaningful(row){return tpl().columns.some(c=>c[2]!=='formula'&&c[0]!=='item'&&String(row[c[0]]??'').trim()!=='')}function formulaDisplay(row,c){return rowIsMeaningful(row)?money(computed(row,c)):''}function updateFormulaInputs(rowIndex){let t=tpl(),row=doc.items[rowIndex];t.columns.forEach(col=>{if(col[2]!=='formula')return;let el=document.querySelector('[data-ri="'+rowIndex+'"][data-key="'+CSS.escape(col[0])+'"]');if(el)el.value=formulaDisplay(row,col)})}function baseTotal(){let c=tpl().columns.find(c=>c[2]==='formula')||tpl().columns.find(c=>c[0]==='amount');return c?doc.items.reduce((s,r)=>s+Number(c[2]==='formula'?computed(r,c):r[c[0]]||0),0):0}
-function refresh(){renderSelectors();renderCreate();renderCompany();renderTemplate();renderPreview();saveSettings()}
+function currencyNumber(value){return Number(String(value??'').replace(/,/g,'').trim()||0)}
+function isMoneyColumn(c){return ['unit_price','amount','debit','credit'].includes(c[0])||c[2]==='formula'}
+function moneyCell(value,c){return isMoneyColumn(c)&&String(value??'').trim()!==''&&Number.isFinite(currencyNumber(value))?money(value):String(value??'')}
+function quantityCell(value,c){if(c[0]!=='qty')return moneyCell(value,c);const raw=String(value??'').trim();if(!raw)return '';const n=currencyNumber(raw);return Number.isFinite(n)&&/^[+-]?[\d,.]+$/.test(raw)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):raw}
+function computed(row,c){if(c[2]!=='formula')return row[c[0]]||'';if(c[0]==='amount')return currencyNumber(row.qty)*currencyNumber(row.unit_price);return 0}
+function rowIsMeaningful(row){return tpl().columns.some(c=>c[2]!=='formula'&&c[0]!=='item'&&String(row[c[0]]??'').trim()!=='')}function formulaDisplay(row,c){return rowIsMeaningful(row)?money(computed(row,c)):''}function updateFormulaInputs(rowIndex){let t=tpl(),row=doc.items[rowIndex];t.columns.forEach(col=>{if(col[2]!=='formula')return;let el=document.querySelector('[data-ri="'+rowIndex+'"][data-key="'+CSS.escape(col[0])+'"]');if(el)el.value=formulaDisplay(row,col)})}function baseTotal(){let c=tpl().columns.find(c=>c[2]==='formula')||tpl().columns.find(c=>c[0]==='amount');return c?doc.items.reduce((s,r)=>s+currencyNumber(c[2]==='formula'?computed(r,c):r[c[0]]),0):0}
+function refresh(){renderSelectors();renderCreate();renderCompany();renderGlobalPlaceholders();renderTemplate();renderPreview();saveSettings()}
 function renderSelectors(){
   let popts=settings.profiles.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===settings.activeProfileId?'selected':'')+'>'+esc(profileLabel(p))+'</option>').join('');
   businessProfile.innerHTML=popts;companyProfile.innerHTML=popts;tplBusinessProfile.innerHTML=popts;
@@ -133,33 +249,366 @@ function renderSelectors(){
 function updateProfileLabels(){
   [businessProfile,companyProfile,tplBusinessProfile].forEach(sel=>{let o=sel&&sel.querySelector('option[value="'+CSS.escape(settings.activeProfileId)+'"]');if(o)o.textContent=profileLabel(profile())})
 }
-function renderCreate(){let t=tpl();docTitle.value=doc.title;docFields.innerHTML=t.fields.map(f=>{let control=f[2]==='multiline'?'<textarea rows="3" data-field="'+f[0]+'">'+esc(doc.fieldValues[f[0]]||'')+'</textarea>':'<input data-field="'+f[0]+'" value="'+esc(doc.fieldValues[f[0]]||'')+'">';return '<label>'+esc(f[1])+control+'</label>'}).join('');let h='<thead><tr>'+t.columns.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'<th></th></tr></thead><tbody>';doc.items.forEach((r,i)=>h+='<tr>'+t.columns.map(c=>'<td><input data-ri="'+i+'" data-key="'+c[0]+'" '+(c[2]==='formula'?'readonly':'')+' value="'+esc(c[2]==='formula'?formulaDisplay(r,c):r[c[0]]||'')+'"></td>').join('')+'<td><button class="trash" data-del="'+i+'">×</button></td></tr>');items.innerHTML=h+'</tbody>';notes.value=doc.notes||''}
-function companyInfoText(c){if(typeof c.headerText==='string')return c.headerText;return (c.fields||[]).filter(f=>f.place!=='footer'&&f.value).map(f=>(f.label?f.label+': ':'')+f.value).join('\n')}
-function renderCompany(){let company=profile().company;companyName.value=company.name;companyFooter.value=company.footer||'';companyInfo.value=companyInfoText(company)}
-const FONT_OPTIONS=['Arial, sans-serif','Times New Roman, serif','Georgia, serif','Verdana, sans-serif','Tahoma, sans-serif','Trebuchet MS, sans-serif','Courier New, monospace'];function fontOptions(v){return FONT_OPTIONS.map(x=>'<option value="'+esc(x)+'" '+(x===v?'selected':'')+'>'+esc(x.split(',')[0])+'</option>').join('')}function renderTemplate(){let t=tpl();tplTitle.value=t.title;detailFieldsSetup.innerHTML=t.fields.map((f,i)=>'<div class="detailcfg"><label>Label<input data-dflabel="'+i+'" value="'+esc(f[1])+'"></label><label>Locked Key<input readonly aria-readonly="true" tabindex="-1" value="'+esc(f[0])+'"></label><label>Input<select data-dftype="'+i+'"><option value="text" '+(f[2]!=='multiline'?'selected':'')+'>Single line</option><option value="multiline" '+(f[2]==='multiline'?'selected':'')+'>Multi-line</option></select></label><button type="button" class="small" data-dfup="'+i+'">↑</button><button type="button" class="small" data-dfdown="'+i+'">↓</button><button type="button" class="danger small" data-dfdel="'+i+'">×</button></div>').join('');fontHeader.innerHTML=fontOptions(profile().fonts.header);fontTitle.innerHTML=fontOptions(profile().fonts.title);fontBody.innerHTML=fontOptions(profile().fonts.body);fontItems.innerHTML=fontOptions(profile().fonts.items);fontFooter.innerHTML=fontOptions(profile().fonts.footer);columnOrder.innerHTML=t.columns.map((col,i)=>'<div class="dragcol" draggable="true" data-colindex="'+i+'"><span class="draghandle">☰</span><div><strong>'+esc(col[1])+'</strong><div class="key">'+esc(col[0])+'</div></div><button type="button" class="small" data-moveup="'+i+'">↑</button><button type="button" class="small" data-movedown="'+i+'">↓</button></div>').join('');subtotalOn.checked=!!t.subtotal;totalAdjustments.innerHTML=(t.adjustments||[]).map((a,i)=>'<div class="totalcfg"><label>Label<input data-adjlabel="'+i+'" value="'+esc(a.label||'')+'"></label><label>Operation<select data-adjop="'+i+'"><option value="add" '+(a.operation!=='subtract'?'selected':'')+'>Add</option><option value="subtract" '+(a.operation==='subtract'?'selected':'')+'>Deduct</option></select></label><label>Type<select data-adjmode="'+i+'"><option value="percent" '+(a.mode!=='fixed'?'selected':'')+'>Percent %</option><option value="fixed" '+(a.mode==='fixed'?'selected':'')+'>Fixed amount</option></select></label><label>Value<input data-adjvalue="'+i+'" type="number" step="0.01" value="'+esc(a.value??0)+'"></label><button class="danger small" data-adjdel="'+i+'">×</button></div>').join('');sig1On.checked=!!t.sigEnabled[0];sig2On.checked=!!t.sigEnabled[1];sig3On.checked=!!t.sigEnabled[2];sig1.value=t.sigs[0]||'';sig2.value=t.sigs[1]||'';sig3.value=t.sigs[2]||'';sigName1.value=t.sigNames[0]||'';sigName2.value=t.sigNames[1]||'';sigName3.value=t.sigNames[2]||''}
-function header(page){let c=profile().company;return '<div class="cHead"><div>'+(c.logo?'<img class="logo" src="'+c.logo+'">':'')+'</div><div><div class="cname">'+esc(c.name)+'</div><div class="cline" style="white-space:pre-wrap;overflow-wrap:break-word;tab-size:4">'+esc(companyInfoText(c))+'</div></div><div></div></div><div class="doctitle">'+esc(doc.title)+'</div>'+(page>1?'<div class="muted" style="text-align:right">Continuation</div>':'')}
-function info(){let rows=tpl().fields.filter(f=>String(doc.fieldValues[f[0]]??'').trim()!=='').map(f=>'<tr><td class="lab">'+esc(f[1])+'</td><td class="colon">:</td><td class="value">'+esc(doc.fieldValues[f[0]]||'')+'</td></tr>').join('');return rows?'<table class="info">'+rows+'</table>':''}
-function table(rows){let t=tpl();return '<table class="docTable"><colgroup>'+t.columns.map(c=>'<col style="width:'+c[3]+'%">').join('')+'</colgroup><thead><tr>'+t.columns.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+t.columns.map(c=>'<td class="'+(c[2]!=='text'?'num':'')+'">'+esc(c[2]==='formula'?formulaDisplay(r,c):r[c[0]]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
-function totals(){let t=tpl();
-if(t.family==='journal'){
-  let debit=doc.items.reduce((s,r)=>s+Number(r.debit||0),0),credit=doc.items.reduce((s,r)=>s+Number(r.credit||0),0),diff=debit-credit;
-  return '<table class="totals"><tr><td>Total Debit</td><td>'+money(debit)+'</td></tr><tr><td>Total Credit</td><td>'+money(credit)+'</td></tr><tr class="grand"><td>'+(Math.abs(diff)<0.000001?'Balanced':'Difference')+'</td><td>'+(Math.abs(diff)<0.000001?'✓':money(Math.abs(diff)))+'</td></tr></table>'
+function formattedDocText(value){
+ const tokens=String(value??'').split(/(\*\*|==)/);let html='',stack=[];
+ for(let i=0;i<tokens.length;i++){const token=tokens[i];if(token!=='**'&&token!=='=='){html+=esc(token);continue}const tag=token==='**'?'strong':'mark';if(stack.at(-1)===token){stack.pop();html+='</'+tag+'>';continue}if(!stack.includes(token)&&tokens.slice(i+1).includes(token)){stack.push(token);html+='<'+tag+'>';continue}html+=esc(token)}
+ while(stack.length)html+='</'+(stack.pop()==='**'?'strong':'mark')+'>';return html;
 }
-let b=baseTotal(),running=b,rows=[];(t.adjustments||[]).forEach(a=>{let v=Number(a.value||0),amt=a.mode==='fixed'?v:running*(v/100);if(a.operation==='subtract'){running-=amt}else{running+=amt}let label=esc(a.label||'Adjustment')+(a.mode==='percent'?' ('+v+'%)':'');rows.push('<tr><td>'+label+'</td><td>'+(a.operation==='subtract'?'-':'+')+money(amt)+'</td></tr>')});if(!t.subtotal&&rows.length===0)return'';let s='<table class="totals">';if(t.subtotal)s+='<tr><td>Subtotal</td><td>'+money(b)+'</td></tr>';s+=rows.join('');return s+'<tr class="grand"><td>Total</td><td>'+money(running)+'</td></tr></table>'}
-function sigs(){let t=tpl();if(!(t.sigEnabled||[]).some(Boolean))return'';let intro=t.family==='movement'?'Please receive the following goods in good order and conditions.<br>Goods sold are not returnable.':'';return '<div class="ack">'+intro+'<div class="siggrid">'+t.sigs.map((s,i)=>t.sigEnabled[i]?'<div class="sig"><div class="sigtitle">'+esc(s)+'</div><div class="sigline">'+esc((t.sigNames||[])[i]||'Signature / Name')+'</div></div>':'<div class="sig sigempty" aria-hidden="true"></div>').join('')+'</div></div>'}
-function footer(p,n){let c=profile().company,ff=c.fields.filter(x=>x.place==='footer'&&x.value);let f=ff.map(x=>(x.layout==='full'?'\n':'')+x.label+': '+x.value.replace(/\n/g,' / ')).join(' · ').replace(/^\n/,'').replace(/ · \n/g,'\n');return '<div class="footer"><span style="white-space:pre-line">'+esc([f,c.footer].filter(Boolean).join('\n'))+'</span><span>Page '+p+' of '+n+'</span></div>'}
-function renderPreview(){let per=(tpl().sigEnabled||[]).some(Boolean)?12:16,ch=[];for(let i=0;i<doc.items.length;i+=per)ch.push(doc.items.slice(i,i+per));if(!ch.length)ch=[[]];preview.innerHTML=ch.map((rows,i)=>{let last=i===ch.length-1;let fs='--font-header:'+profile().fonts.header+';--font-title:'+profile().fonts.title+';--font-body:'+profile().fonts.body+';--font-items:'+profile().fonts.items+';--font-footer:'+profile().fonts.footer;return '<section class="paper" style="'+esc(fs)+'">'+header(i+1)+(i===0?info():'')+table(rows)+(last&&doc.notes?'<div class="notes">'+esc(doc.notes)+'</div>':'')+(last?totals():'')+(last?sigs():'')+footer(i+1,ch.length)+'</section>'}).join('');pageCount.textContent=ch.length+' page'+(ch.length===1?'':'s')}
+let docFormatTarget=null;
+function isDocFormatTarget(el){
+ if(!el?.matches)return false;
+ if(el.matches('#documentTerms,#documentNotes'))return true;
+ if(el.matches('#docFields [data-field]'))return !['docno','date','claimfrom','claimto','claimno','ref','orderno','paymentref'].includes(el.dataset.field);
+ if(el.matches('#items [data-ri][data-key]'))return tpl().columns.some(c=>c[0]===el.dataset.key&&c[2]==='text'&&!['qty','unit','uom'].includes(c[0]));
+ return false;
+}
+document.addEventListener('focusin',e=>{if(isDocFormatTarget(e.target))docFormatTarget=e.target;else if(!e.target.closest('#docFormatting'))docFormatTarget=null});
+document.getElementById('docFormatting').addEventListener('pointerdown',e=>{if(e.target.closest('[data-doc-format]'))e.preventDefault()});
+document.getElementById('docFormatting').addEventListener('click',e=>{
+ const button=e.target.closest('[data-doc-format]');if(!button)return;const el=docFormatTarget;
+ if(!el?.isConnected||!isDocFormatTarget(el)){alert('Select text in a document detail, description, notes or terms first.');return}
+ const marker=button.dataset.docFormat,start=el.selectionStart,end=el.selectionEnd,v=el.value;if(start===end){el.focus();return}
+ let a=start,b=end,selected=v.slice(a,b),replacement;
+ if(selected.startsWith(marker)&&selected.endsWith(marker)&&selected.length>=4)replacement=selected.slice(2,-2);
+ else if(v.slice(a-2,a)===marker&&v.slice(b,b+2)===marker){a-=2;b+=2;replacement=selected}
+ else replacement=marker+selected+marker;
+ el.setRangeText(replacement,a,b,'select');el.focus();el.dispatchEvent(new Event('input',{bubbles:true}));
+});
+function docColumnLabel(c){return doc.type==='Statement of Claim'&&c[0]==='amount'?'TOTAL ('+documentCurrency().symbol+')':c[1]}
+function renderCreate(){const f=documentFooter();document.getElementById('documentFooterEnabled').checked=f.enabled!==false;document.getElementById('documentFooterText').value=f.text||'';document.getElementById('documentFooterOptions').hidden=f.enabled===false;const sig=documentSignatures();for(let i=0;i<3;i++){document.getElementById('sig'+(i+1)+'On').checked=sig.sigEnabled[i];document.getElementById('sig'+(i+1)).value=sig.sigs[i];document.getElementById('sigName'+(i+1)).value=sig.sigNames[i]}let t=tpl();renderDocCurrency();docTitle.value=doc.title;docFields.innerHTML=t.fields.map(f=>{let control=f[2]==='multiline'?'<textarea rows="3" data-field="'+f[0]+'">'+esc(doc.fieldValues[f[0]]||'')+'</textarea>':'<input data-field="'+f[0]+'" value="'+esc(doc.fieldValues[f[0]]||'')+'">';return '<label>'+esc(f[1])+control+'</label>'}).join('');let h='<thead><tr>'+t.columns.map(c=>'<th>'+esc(docColumnLabel(c))+'</th>').join('')+'<th></th></tr></thead><tbody>';doc.items.forEach((r,i)=>h+='<tr>'+t.columns.map(c=>doc.type==='Statement of Claim'&&c[0]==='description'?'<td><textarea class="soc-description" rows="9" data-ri="'+i+'" data-key="description" placeholder="Reference:\nInvoice No.:\nDate of Invoice:\nTotal Invoice Amount:\n\n1st Claim ...\n\n2nd Claim ...">'+esc(r[c[0]]||'')+'</textarea></td>':'<td><input data-ri="'+i+'" data-key="'+c[0]+'" '+(c[0]==='item'||c[0]==='qty'?'class="item-number-input" style="text-align:center" ':'')+(c[2]==='formula'?'readonly':'')+' value="'+esc(c[2]==='formula'?formulaDisplay(r,c):quantityCell(r[c[0]],c))+'"></td>').join('')+'<td><button class="trash" data-del="'+i+'">×</button></td></tr>');items.innerHTML=h+'</tbody>';document.getElementById('documentTerms').value=doc.terms||'';document.getElementById('documentNotes').value=doc.notes||'';renderTermsTemplates();renderLayoutControls()}
+function companyInfoText(c){
+ return typeof c.headerText==='string'?c.headerText:(c.fields||[]).filter(f=>f.place!=='footer'&&f.value).map(f=>(f.label?f.label+': ':'')+f.value).join('\n');
+}
+const RESERVED_PLACEHOLDERS=new Set(['logo','companyName','companyname','companyInfo','documentType','doctype','footerText','pageNumber','page','docno','docdate']);
+const PRESET_PLACEHOLDERS={
+ regno:'',tagline:'',address:'',telephone:'',mobile:'',fax:'',email:'',website:'',
+ contactPerson:'',taxNo:'',sstNo:'',bankName:'',bankAccount:'',bankAccountName:'',
+ paymentInstructions:'',businessHours:'',referenceNote:''
+};
+function globals(){
+ const p=profile();
+ if(!p.globalPlaceholders||typeof p.globalPlaceholders!=='object')p.globalPlaceholders={};
+ if(!p.presetPlaceholdersInitialized){
+  for(const [key,value] of Object.entries(PRESET_PLACEHOLDERS))
+   if(!Object.prototype.hasOwnProperty.call(p.globalPlaceholders,key))p.globalPlaceholders[key]=value;
+  p.presetPlaceholdersInitialized=true;
+ }
+ return p.globalPlaceholders;
+}
+function renderGlobalPlaceholders(){
+ const root=document.getElementById('globalPlaceholders');if(!root)return;
+ root.innerHTML=Object.entries(globals()).map(([key,value])=>'<div class="card"><div class="between"><strong>{'+esc(key)+'}</strong><button type="button" class="small danger" data-placeholder-remove="'+esc(key)+'">Remove</button></div><textarea rows="3" data-placeholder-key="'+esc(key)+'">'+esc(value)+'</textarea></div>').join('')||'<p class="muted">No custom placeholders yet.</p>';
+}
+function customLayoutConfig(area){
+ const p=profile();
+ if(!p.customLayouts?.header||!p.customLayouts?.footer){
+  // Adopt the current configured custom layout when consolidating the workspace.
+  const templates=Object.values(p.templates||{});
+  const priority=[p.templates?.[doc.type],...templates].filter(Boolean);
+  const findConfiguredLayout=kind=>priority.map(t=>t.layouts?.[kind]).find(l=>l&&Array.isArray(l.panels)&&l.panels.some(panel=>String(panelText(panel)).trim()));
+  p.customLayouts={
+   header:p.customLayouts?.header||clone(findConfiguredLayout('header')||{columns:3,widths:[15,70,15],panels:[{align:'left',text:'{logo}'},{align:'center',text:'[b][size=18]{companyName}[/size][/b]\n{companyInfo}'},{align:'right',text:''}]}),
+   footer:p.customLayouts?.footer||clone(findConfiguredLayout('footer')||{columns:2,widths:[75,25],panels:[{align:'left',text:'{footerText}'},{align:'right',text:'{pageNumber}'}]})
+  };
+ }
+ return p.customLayouts[area];
+}
+function documentFooter(){if(!doc.footerConfig){doc.footerConfig={enabled:true,text:profile().company.footer||'',layout:clone(customLayoutConfig('footer'))};if(!doc.footerConfig.layout.panels?.some(p=>panelText(p).trim())&&doc.footerConfig.text.trim())doc.footerConfig.layout={columns:1,panels:[{align:'center',text:'{footerText}'}]};}return doc.footerConfig}
+function layoutConfig(area){
+ const layout=area==='footer'?documentFooter().layout:customLayoutConfig(area);
+ if(![1,2,3].includes(Number(layout.columns)))layout.columns=area==='header'?3:1;
+ if(!Array.isArray(layout.panels))layout.panels=[];
+ while(layout.panels.length<layout.columns)layout.panels.push({align:'left',text:''});
+ // Legacy configurations stay equal-width until explicitly adjusted.
+ if(!Array.isArray(layout.widths)||layout.widths.length!==layout.columns||
+    layout.widths.some(n=>!Number.isFinite(Number(n))||Number(n)<10)||
+    Math.abs(layout.widths.reduce((sum,n)=>sum+Number(n),0)-100)>0.01){
+  layout.widths=Array(layout.columns).fill(100/layout.columns);
+ }
+ return layout;
+}
+function setPanelWidth(area,index,requested){
+ const l=layoutConfig(area),count=l.columns;
+ if(count===1){l.widths=[100];return}
+ const max=100-10*(count-1);
+ const value=Math.max(10,Math.min(max,Math.round((Number(requested)||10)*100)/100));
+ const remaining=100-value,other=l.widths.map((_,i)=>i).filter(i=>i!==index);
+ const previous=other.reduce((sum,i)=>sum+l.widths[i],0);
+ const next=Array(count).fill(0);
+ next[index]=value;
+ let left=remaining;
+ other.forEach((i,n)=>{
+  const future=other.length-n-1;
+  const weighted=previous>0?Math.round(remaining*l.widths[i]/previous*100)/100:Math.round(remaining/other.length*100)/100;
+  const assigned=n===other.length-1?left:Math.max(10,Math.min(left-10*future,weighted));
+  next[i]=assigned;left-=assigned;
+ });
+ l.widths=next;
+}
+function panelText(p){
+ if(typeof p.text==='string')return p.text;
+ return (p.blocks||[]).map(b=>({logo:'{logo}',name:'{companyName}',info:'{companyInfo}',footerText:'{footerText}',page:'{pageNumber}'}[b.type]||b.text||'')).join('\n');
+}
+const PANEL_FONTS=['Arial, sans-serif','Times New Roman, serif','Georgia, serif','Verdana, sans-serif','Tahoma, sans-serif','Courier New, monospace'];
+function panelStyle(p){if(!p.style)p.style={};return p.style}
+function panelStyleControls(area,i,p){
+ const st=panelStyle(p),prefix=area+':'+i;
+ return '<div class="row panel-style-controls"><label>Font<select data-panel-style="'+prefix+':font">'+PANEL_FONTS.map(font=>'<option value="'+esc(font)+'" '+((st.font||PANEL_FONTS[0])===font?'selected':'')+'>'+esc(font.split(',')[0])+'</option>').join('')+'</select></label><label>Default text size (pt)<input type="number" min="6" max="36" step="1" data-panel-style="'+prefix+':size" value="'+(st.size||10)+'"></label><label>Logo width (mm)<input type="number" min="10" max="70" step="1" data-panel-style="'+prefix+':logoWidth" value="'+(st.logoWidth||23)+'"></label><label>Weight<select data-panel-style="'+prefix+':weight"><option value="normal" '+(st.weight!=='bold'?'selected':'')+'>Regular</option><option value="bold" '+(st.weight==='bold'?'selected':'')+'>Bold</option></select></label><label>Style<select data-panel-style="'+prefix+':italic"><option value="normal" '+(st.italic!=='italic'?'selected':'')+'>Normal</option><option value="italic" '+(st.italic==='italic'?'selected':'')+'>Italic</option></select></label></div>';
+}
+function renderLayoutControls(){
+ for(const area of ['header','footer']){
+  const l=layoutConfig(area),root=document.getElementById(area+'LayoutControls');
+  root.innerHTML='<label>Layout<select data-layout-count="'+area+'">'+[1,2,3].map(n=>'<option value="'+n+'" '+(l.columns===n?'selected':'')+'>'+n+' column'+(n>1?'s':'')+'</option>').join('')+'</select></label><div class="row" style="margin-top:8px">'+l.widths.map((w,i)=>'<label>Panel '+(i+1)+' width (%)<input type="number" min="10" max="'+(100-10*(l.columns-1))+'" step="0.01" data-panel-width="'+area+':'+i+'" value="'+(Math.round(w*100)/100)+'" '+(l.columns===1?'disabled':'')+'></label>').join('')+'</div><p class="muted">Panel widths total 100%. Changing one adjusts the remaining panels. </p><p class="muted">Panel size is the default. Inline [size=14]...[/size] changes selected text only. Size tags in Business Profile text are ignored. The {logo} shortcode uses Logo width (mm). Available: {logo}, {companyName}, {companyInfo}, {documentType}, {footerText}, {pageNumber}.</p><div class="layout-settings">'+l.panels.slice(0,l.columns).map((p,i)=>'<div class="layout-panel"><strong>Panel '+(i+1)+'</strong><label>Alignment<select data-layout-align="'+area+':'+i+'">'+['left','center','right'].map(v=>'<option '+(p.align===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+panelStyleControls(area,i,p)+'<div class="panel-inline-tools"><button type="button" class="small" data-inline-format="'+area+':'+i+':bold">B</button><button type="button" class="small" data-inline-format="'+area+':'+i+':italic">I</button><button type="button" class="small" data-inline-format="'+area+':'+i+':underline">U</button><button type="button" class="small" data-inline-format="'+area+':'+i+':size">Size</button><button type="button" class="small" data-inline-format="'+area+':'+i+':font">Font</button><button type="button" class="small" data-inline-format="'+area+':'+i+':color">Color</button></div><textarea rows="6" class="panel-editor" data-panel-text="'+area+':'+i+'" spellcheck="false">'+esc(panelText(p))+'</textarea></div>').join('')+'</div>';
+ }
+}
+function panelCss(p){
+ const st=panelStyle(p),font=PANEL_FONTS.includes(st.font)?st.font:PANEL_FONTS[0],size=Math.max(6,Math.min(36,Number(st.size)||10));
+ return 'font-family:'+font+';font-size:'+size+'pt;font-weight:'+(st.weight==='bold'?'bold':'normal')+';font-style:'+(st.italic==='italic'?'italic':'normal')+';';
+}
+function websiteLinkMarkup(value){
+ const label=String(value??'').trim();
+ if(!label)return '';
+ const candidate=/^https?:\/\//i.test(label)?label:'https://'+label;
+ try{
+  const u=new URL(candidate);
+  if(!['http:','https:'].includes(u.protocol)||!u.hostname.includes('.')||/\s/.test(label))return esc(label);
+  return '<a class="doc-website-link" href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+ }catch(e){return esc(label)}
+}
+function formatPanelText(value){
+ let html=value;
+ html=html.replace(/\[b\]([\s\S]*?)\[\/b\]/gi,'<strong>$1</strong>');
+ html=html.replace(/\[i\]([\s\S]*?)\[\/i\]/gi,'<em>$1</em>');
+ html=html.replace(/\[u\]([\s\S]*?)\[\/u\]/gi,'<u>$1</u>');
+ html=html.replace(/\[size=(\d{1,2})\]([\s\S]*?)\[\/size\]/gi,(_,n,t)=>'<span style="font-size:'+Math.max(6,Math.min(36,Number(n)))+'pt">'+t+'</span>');
+ html=html.replace(/\[font=(Arial|Georgia|Verdana|Tahoma|Courier New|Times New Roman)\]([\s\S]*?)\[\/font\]/gi,(_,n,t)=>'<span style="font-family:'+n+'">'+t+'</span>');
+ html=html.replace(/\[color=(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/color\]/gi,(_,n,t)=>'<span style="color:'+n+'">'+t+'</span>');
+ return html;
+}
+function layoutHtml(area,page,count){
+ const l=layoutConfig(area),co=profile().company;
+ // Business Profile stores data, and template panels determine all sizing.
+ const withoutProfileSizes=text=>String(text||'').replace(/\[\/?size(?:=\d{1,2})?\]/gi,'');
+ const values={companyName:co.name||'',companyname:co.name||'',companyInfo:withoutProfileSizes(companyInfoText(co)),documentType:doc.title||doc.type||'',doctype:doc.title||doc.type||'',footerText:withoutProfileSizes(documentFooter().text||''),pageNumber:'Page '+page+' of '+count,page:'Page '+page+' of '+count,docno:doc.fieldValues?.docno||'',docdate:doc.fieldValues?.date||''};
+ function renderText(text,logoWidth){
+  function resolve(source,depth){
+   if(depth>4)return esc(source);
+   return String(source||'').split(/(\{[a-zA-Z][a-zA-Z0-9_]*\})/g).map(part=>{
+    const match=/^\{([a-zA-Z][a-zA-Z0-9_]*)\}$/.exec(part);
+    if(!match)return esc(part);
+    const key=match[1];
+    if(key==='logo')return co.logo?'<img class="logo" src="'+esc(co.logo)+'" style="width:'+logoWidth+'mm;max-width:100%;max-height:none;height:auto" alt="Company logo">':'';
+    if(Object.prototype.hasOwnProperty.call(values,key))return key==='companyInfo'||key==='footerText'?formatPanelText(esc(values[key])):esc(values[key]);
+    if(Object.prototype.hasOwnProperty.call(globals(),key))return key==='website'?websiteLinkMarkup(globals()[key]):resolve(globals()[key],depth+1);
+    return esc(part);
+   }).join('');
+  }
+  return String(text||'').replace(/\r\n?/g,'\n').split('\n').map(line=>'<div class="shortcode-line">'+(line?formatPanelText(resolve(line,0)):'&#160;')+'</div>').join('');
+ }
+ const panels=l.panels.slice(0,l.columns);
+ // A lone centered footer belongs at the center of the page, not the center of its original column.
+ // Keep all other footer layouts, and every header layout, unchanged.
+ const occupied=area==='footer'?panels.filter(p=>panelText(p).trim()):[];
+ const centeredFullFooter=area==='footer'&&occupied.length===1&&occupied[0].align==='center';
+ const shownPanels=centeredFullFooter?occupied:panels;
+ return '<div class="flex-layout '+(area==='header'?'cHead':'footer-layout')+'" style="grid-template-columns:'+l.widths.map(w=>'minmax(0,'+w+'fr)').join(' ')+'">'+shownPanels.map(p=>'<div class="layout-preserve" style="text-align:'+p.align+';min-width:0;'+(centeredFullFooter?'grid-column:1/-1;':'')+panelCss(p)+'">'+renderText(panelText(p),Math.max(10,Math.min(70,Number(panelStyle(p).logoWidth)||23)))+'</div>').join('')+'</div>';
+}
+function renderCompany(){let company=profile().company;renderCurrencies();companyName.value=company.name;companyFooter.value=company.footer||'';companyInfo.value=companyInfoText(company)}
+const FONT_OPTIONS=['Arial, sans-serif','Times New Roman, serif','Georgia, serif','Verdana, sans-serif','Tahoma, sans-serif','Trebuchet MS, sans-serif','Courier New, monospace'];function fontOptions(v){return FONT_OPTIONS.map(x=>'<option value="'+esc(x)+'" '+(x===v?'selected':'')+'>'+esc(x.split(',')[0])+'</option>').join('')}function renderTemplate(){let t=tpl();renderLayoutControls();dividerPosition.value=t.dividerPosition||'none';paperSize.value=t.paperSize||'A4';pageMargins.value=t.pageMargins||'standard';tplTitle.value=t.title;detailFieldsSetup.innerHTML=t.fields.map((f,i)=>'<div class="detailcfg"><label>Label<input data-dflabel="'+i+'" value="'+esc(f[1])+'"></label><label>Locked Key<input readonly aria-readonly="true" tabindex="-1" value="'+esc(f[0])+'"></label><label>Input<select data-dftype="'+i+'"><option value="text" '+(f[2]!=='multiline'?'selected':'')+'>Single line</option><option value="multiline" '+(f[2]==='multiline'?'selected':'')+'>Multi-line</option></select></label><button type="button" class="small" data-dfup="'+i+'">↑</button><button type="button" class="small" data-dfdown="'+i+'">↓</button><button type="button" class="danger small" data-dfdel="'+i+'">×</button></div>').join('');fontHeader.innerHTML=fontOptions(profile().fonts.header);fontTitle.innerHTML=fontOptions(profile().fonts.title);fontBody.innerHTML=fontOptions(profile().fonts.body);fontItems.innerHTML=fontOptions(profile().fonts.items);fontFooter.innerHTML=fontOptions(profile().fonts.footer);columnOrder.innerHTML=t.columns.map((col,i)=>'<div class="dragcol" draggable="true" data-colindex="'+i+'"><span class="draghandle">☰</span><div><strong>'+esc(col[1])+'</strong><div class="key">'+esc(col[0])+'</div></div><button type="button" class="small" data-moveup="'+i+'">↑</button><button type="button" class="small" data-movedown="'+i+'">↓</button></div>').join('');subtotalOn.checked=!!t.subtotal;totalAdjustments.innerHTML=(t.adjustments||[]).map((a,i)=>'<div class="totalcfg"><label>Label<input data-adjlabel="'+i+'" value="'+esc(a.label||'')+'"></label><label>Operation<select data-adjop="'+i+'"><option value="add" '+(a.operation!=='subtract'?'selected':'')+'>Add</option><option value="subtract" '+(a.operation==='subtract'?'selected':'')+'>Deduct</option></select></label><label>Type<select data-adjmode="'+i+'"><option value="percent" '+(a.mode!=='fixed'?'selected':'')+'>Percent %</option><option value="fixed" '+(a.mode==='fixed'?'selected':'')+'>Fixed amount</option></select></label><label>Value<input data-adjvalue="'+i+'" type="number" step="0.01" value="'+esc(a.value??0)+'"></label><button class="danger small" data-adjdel="'+i+'">×</button></div>').join('');}
+function divider(){return '<div class="fullDivider" aria-hidden="true"></div>'}
+function header(page){let pos=tpl().dividerPosition||'none';return layoutHtml('header',page,1)+(pos==='header'?divider():'')+(layoutConfig('header').panels.slice(0,layoutConfig('header').columns).some(p=>/\{(?:documentType|doctype)\}/i.test(panelText(p)))?'':'<div class="doctitle">'+esc(doc.title)+'</div>')+(pos==='title'?divider():'')+(page>1?'<div class="muted" style="text-align:right">Continuation</div>':'')}
+function info(){let rows=tpl().fields.filter(f=>String(doc.fieldValues[f[0]]??'').trim()!=='').map(f=>'<tr><td class="lab">'+esc(f[1])+'</td><td class="colon">:</td><td class="value">'+(['docno','date','claimfrom','claimto','claimno','ref','orderno','paymentref'].includes(f[0])?esc(doc.fieldValues[f[0]]||''):formattedDocText(doc.fieldValues[f[0]]||''))+'</td></tr>').join('');return rows?'<table class="info">'+rows+'</table>':''}
+function table(rows){let t=tpl();return '<table class="docTable'+(doc.type==='Statement of Claim'?' soc-table':'')+'"><colgroup>'+t.columns.map(c=>'<col style="width:'+c[3]+'%">').join('')+'</colgroup><thead><tr>'+t.columns.map(c=>'<th>'+esc(docColumnLabel(c))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+t.columns.map(c=>'<td class="'+(c[0]==='item'||c[0]==='qty'?'item-number':c[2]!=='text'?'num':'')+(doc.type==='Statement of Claim'?' soc-'+esc(c[0]):'')+'">'+(c[2]==='text'&&!['qty','unit','uom'].includes(c[0])?formattedDocText(r[c[0]]):esc(c[2]==='formula'?formulaDisplay(r,c):quantityCell(r[c[0]],c)))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function totals(){let t=tpl();let cur=documentCurrency().code;let amount=n=>cur+' '+money(n);
+if(t.family==='journal'){
+  let debit=doc.items.reduce((s,r)=>s+currencyNumber(r.debit),0),credit=doc.items.reduce((s,r)=>s+currencyNumber(r.credit),0),diff=debit-credit;
+  return '<table class="totals"><tr><td>Total Debit</td><td>'+amount(debit)+'</td></tr><tr><td>Total Credit</td><td>'+amount(credit)+'</td></tr><tr class="grand"><td>'+(Math.abs(diff)<0.000001?'Balanced':'Difference')+'</td><td>'+(Math.abs(diff)<0.000001?'✓':amount(Math.abs(diff)))+'</td></tr></table>'
+}
+let b=baseTotal(),running=b,rows=[];(t.adjustments||[]).forEach(a=>{let v=Number(a.value||0),amt=a.mode==='fixed'?v:running*(v/100);if(a.operation==='subtract'){running-=amt}else{running+=amt}let label=esc(a.label||'Adjustment')+(a.mode==='percent'?' ('+v+'%)':'');rows.push('<tr><td>'+label+'</td><td>'+(a.operation==='subtract'?'-':'+')+amount(amt)+'</td></tr>')});if(!t.subtotal&&rows.length===0)return'';let s='<table class="totals">';if(t.subtotal)s+='<tr><td>Subtotal</td><td>'+amount(b)+'</td></tr>';s+=rows.join('');return s+'<tr class="grand"><td>'+'Total'+'</td><td>'+amount(running)+'</td></tr></table>'}
+function documentSignatures(){if(!doc.signatures){const t=tpl();doc.signatures={sigEnabled:[0,1,2].map(i=>doc.hideSignatures!==true&&!!t.sigEnabled?.[i]),sigs:[0,1,2].map(i=>t.sigs?.[i]||''),sigNames:[0,1,2].map(i=>t.sigNames?.[i]||'')};delete doc.hideSignatures}return doc.signatures}
+function sigs(){let t=documentSignatures();if(!(t.sigEnabled||[]).some(Boolean))return'';return '<div class="ack"><div class="siggrid">'+t.sigs.map((s,i)=>t.sigEnabled[i]?'<div class="sig"><div class="sigtitle">'+esc(s)+'</div><div class="sigline">'+esc((t.sigNames||[])[i]||'Signature / Name')+'</div></div>':'<div class="sig sigempty" aria-hidden="true"></div>').join('')+'</div></div>'}
+function footer(p,n){const f=documentFooter();const l=layoutConfig('footer');if(f.enabled===false||!l.panels.slice(0,l.columns).some(p=>panelText(p).trim().replace(/\{footerText\}/gi,f.text||'').trim()))return '';return '<div class="footer">'+layoutHtml('footer',p,n)+'</div>'}
+let paginationBusy=false;
+function renderPreview(){
+  if(paginationBusy)return;
+  paginationBusy=true;
+  try{
+    const pageSize=tpl().paperSize==='Letter'?'Letter':'A4';
+    const narrow=tpl().pageMargins==='narrow';
+    const pw=pageSize==='Letter'?216:210, ph=pageSize==='Letter'?279:297;
+    const margin=narrow?8:15;
+    const layout='--page-w:'+pw+'mm;--page-h:'+ph+'mm;--page-m:'+margin+'mm;';
+    const paperRules=document.getElementById('printPaperRule');
+    // Update only @page: replacing the whole stylesheet would erase the shared header/footer grid rules.
+    paperRules.textContent=paperRules.textContent.replace(/^@page\s*\{[^}]*\}/,'@page {size: '+(pageSize==='Letter'?'letter':'A4')+' portrait; margin: 0;}');
+    const fonts=layout+'--font-header:'+profile().fonts.header+';--font-title:'+profile().fonts.title+';--font-body:'+profile().fonts.body+';--font-items:'+profile().fonts.items+';--font-footer:'+profile().fonts.footer;
+    const segments=[];
+    // Document sequence: items, notes, totals, free-text terms, then signatures.
+    for(const item of doc.items)segments.push({kind:'item',value:item});
+    if(doc.notes)segments.push({kind:'notes'});
+    segments.push({kind:'totals'});
+    if(doc.terms)segments.push({kind:'terms'});
+    if(documentSignatures().sigEnabled.some(Boolean))segments.push({kind:'signatures'});
+    if(!segments.length)segments.push({kind:'totals'});
+    let pages=[{items:[],ending:[]}];
+    const makePage=(pageIndex,final=false)=>{
+      const p=pages[pageIndex];
+      return '<section class="paper" style="'+esc(fonts)+'">'+header(pageIndex+1)+(pageIndex===0?info():'')+table(p.items)+(p.ending.includes('notes')?'<div class="notes">'+formattedDocText(doc.notes)+'</div>':'')+(p.ending.includes('totals')?totals():'')+(p.ending.includes('terms')?'<div class="document-terms">'+formattedDocText(doc.terms)+'</div>':'')+(p.ending.includes('signatures')?sigs():'')+footer(pageIndex+1,pages.length)+'</section>';
+    };
+    // Measure using full-size A4 layout, never the responsive mobile preview.
+    const measureRoot=document.createElement('div');
+    measureRoot.className='pagination-measure';
+    measureRoot.style.width=pw+'mm';
+    document.body.appendChild(measureRoot);
+    const fits=pageIndex=>{
+      measureRoot.innerHTML=makePage(pageIndex);
+      const paper=measureRoot.firstElementChild;
+      const footerEl=paper.querySelector('.footer');
+      const content=Array.from(paper.children).filter(x=>x!==footerEl);
+      const maxBottom=footerEl?footerEl.getBoundingClientRect().top-4*96/25.4:paper.getBoundingClientRect().bottom-parseFloat(getComputedStyle(paper).paddingBottom);
+      return content.every(x=>x.getBoundingClientRect().bottom<=maxBottom+1);
+    };
+    try{
+      for(const segment of segments){
+        let last=pages[pages.length-1];
+        if(segment.kind==='item')last.items.push(segment.value);
+        else last.ending.push(segment.kind);
+        if(!fits(pages.length-1)){
+          if(segment.kind==='item')last.items.pop();
+          else last.ending.pop();
+          if(!last.items.length&&!last.ending.length && pages.length===1){
+            // An oversized single row cannot fit this page; move to continuation.
+            pages.push({items:[],ending:[]});
+          }else{
+            pages.push({items:[],ending:[]});
+          }
+          last=pages[pages.length-1];
+          if(segment.kind==='item')last.items.push(segment.value);
+          else last.ending.push(segment.kind);
+        }
+      }
+    }finally{measureRoot.remove()}
+    // Remove empty trailing pages.
+    pages=pages.filter((p,i)=>i===0||p.items.length||p.ending.length);
+    preview.innerHTML=pages.map((_,i)=>makePage(i)).join('');
+    pageCount.textContent=pages.length+' page'+(pages.length===1?'':'s');
+    fitCustomA4Preview();
+  }finally{paginationBusy=false}
+}
+// Visual scale applies only to the screen preview; pagination keeps true A4 dimensions.
+function fitCustomA4Preview(){
+ const main=document.getElementById('docMain');
+ const holder=main?.querySelector(':scope > .preview');
+ const papers=holder?.querySelectorAll('#preview > .paper');
+ if(!holder||!papers?.length)return;
+ const width=holder.clientWidth-12;
+ const a4Width=(document.getElementById('docType')?.value && tpl().paperSize==='Letter'?216:210)*96/25.4;
+ const scale=Math.min(1,Math.max(0.3,width/a4Width));
+ const zoom=String(Math.round(scale*1000)/1000);
+ papers.forEach(p=>{if(p.style.zoom!==zoom)p.style.zoom=zoom});
+}
+if(typeof ResizeObserver!=='undefined'){
+ const customPreviewColumn=document.querySelector('#docMain > .preview');
+ if(customPreviewColumn)new ResizeObserver(()=>fitCustomA4Preview()).observe(customPreviewColumn);
+}else window.addEventListener('resize',fitCustomA4Preview);
 function download(name,obj){let b=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
-document.addEventListener('click',e=>{let tab=e.target.closest('.tab');if(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===tab.dataset.tab))}
+function showDocPage(tab){document.querySelectorAll('nav.tabs .tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));document.querySelectorAll('.workspace>.panel').forEach(x=>x.classList.toggle('active',x.id===tab));document.getElementById('docMain').classList.toggle('on-workspace-tab',tab==='create');if(tab==='create')renderPreview();}
+document.addEventListener('click',async e=>{
+if(e.target.id==='newBtn'){if(await confirmDocumentChange()){newDoc(doc.type);refresh();showDocPage('create')}return}
+if(e.target.id==='saveBtn'){saveDocumentFile();return}
+if(e.target.id==='pdfBtn'){showDocPage('create');renderPreview();window.print();return}
+if(e.target.id==='duplicateProfile'){if(await confirmDocumentChange())makeProfile(true);return}
+ if(e.target.id==='termsSaveNew'){
+  const value=document.getElementById('documentTerms').value;
+  if(!value.trim())return alert('Enter terms before saving a template.');
+  const name=prompt('Name this reusable Terms & Conditions template:','');
+  if(!name||!name.trim())return;
+  const library=termsLibrary();
+  if(library.some(t=>t.name.toLowerCase()===name.trim().toLowerCase()))return alert('This template name already exists for this business.');
+  const id='terms_'+Date.now().toString(36)+'_'+uid();
+  library.push({id,name:name.trim(),text:value});doc.termsTemplateId=id;
+  saveSettings();renderTermsTemplates();termsStatus('Template saved in this browser.');return;
+ }
+ if(e.target.id==='termsUpdate'){
+  const template=termsLibrary().find(t=>t.id===document.getElementById('termsTemplateSelect').value);
+  if(!template)return alert('Select a saved template first.');
+  if(!confirm('Update the shared template "'+template.name+'" with the current wording? Existing saved documents will keep their text.'))return;
+  template.text=document.getElementById('documentTerms').value;saveSettings();termsStatus('Template updated in this browser.');return;
+ }
+ if(e.target.id==='termsDelete'){
+  const id=document.getElementById('termsTemplateSelect').value;
+  const library=termsLibrary(),item=library.find(t=>t.id===id);if(!item)return;
+  if(!confirm('Delete reusable template "'+item.name+'"? Saved documents and current document wording will not be deleted.'))return;
+  profile().termsLibrary=library.filter(t=>t.id!==id);
+  for(const [type,defaultId] of Object.entries(profile().defaultTermsByType||{}))if(defaultId===id)delete profile().defaultTermsByType[type];
+  doc.termsTemplateId='';saveSettings();renderTermsTemplates();termsStatus('Template removed in this browser.');return;
+ }
+ const companyFormat=e.target.closest('[data-company-format]');
+ if(companyFormat){
+  const editor=document.getElementById('companyInfo'),kind=companyFormat.dataset.companyFormat;
+  const begin=editor.selectionStart,end=editor.selectionEnd,selected=editor.value.slice(begin,end);
+  let open='',close='';
+  if(kind==='bold'){open='[b]';close='[/b]'}
+  if(kind==='italic'){open='[i]';close='[/i]'}
+  if(kind==='underline'){open='[u]';close='[/u]'}
+  if(kind==='size'){const n=prompt('Font size (6–36 pt)','12');if(n===null)return;open='[size='+Math.max(6,Math.min(36,Number(n)||12))+']';close='[/size]'}
+  if(kind==='font'){const n=prompt('Font: Arial, Georgia, Verdana, Tahoma, Courier New, Times New Roman','Arial');if(n===null)return;if(!['Arial','Georgia','Verdana','Tahoma','Courier New','Times New Roman'].includes(n))return alert('Unsupported font');open='[font='+n+']';close='[/font]'}
+  editor.value=editor.value.slice(0,begin)+open+selected+close+editor.value.slice(end);
+  editor.focus();editor.setSelectionRange(begin+open.length,begin+open.length+selected.length);
+  profile().company.headerText=editor.value;saveSettings();renderPreview();return;
+ }
+ const inline=e.target.closest('[data-inline-format]');
+ if(inline){
+  const [area,i,kind]=inline.dataset.inlineFormat.split(':'),editor=document.querySelector('[data-panel-text="'+area+':'+i+'"]');
+  if(!editor)return;
+  const begin=editor.selectionStart,end=editor.selectionEnd,selected=editor.value.slice(begin,end);
+  let open='',close='';
+  if(kind==='bold'){open='[b]';close='[/b]'}
+  if(kind==='italic'){open='[i]';close='[/i]'}
+  if(kind==='underline'){open='[u]';close='[/u]'}
+  if(kind==='size'){const n=prompt('Font size in points (6–36):','14');if(n===null)return;open='[size='+Math.max(6,Math.min(36,Number(n)||14))+']';close='[/size]'}
+  if(kind==='color'){
+   const n=prompt('HEX text color (e.g. #17365D):','#17365D');
+   if(n===null)return;
+   if(!/^#[0-9a-fA-F]{6}$/.test(n.trim()))return alert('Enter a valid 6-digit HEX color.');
+   open='[color='+n.trim()+']';close='[/color]';
+  }
+  if(kind==='font'){const n=prompt('Font: Arial, Georgia, Verdana, Tahoma, Courier New, Times New Roman','Georgia');if(n===null)return;if(!['Arial','Georgia','Verdana','Tahoma','Courier New','Times New Roman'].includes(n))return alert('Unsupported font.');open='[font='+n+']';close='[/font]'}
+  editor.value=editor.value.slice(0,begin)+open+selected+close+editor.value.slice(end);
+  editor.focus();editor.setSelectionRange(begin+open.length,begin+open.length+selected.length);
+  layoutConfig(area).panels[+i].text=editor.value;if(area!=='footer')saveSettings();renderPreview();return;
+ }
+ let tab=e.target.closest('nav.tabs .tab');if(tab){showDocPage(tab.dataset.tab);return;}
+if(e.target.id==='addPlaceholder'){
+ const key=newPlaceholderKey.value.trim(),value=newPlaceholderValue.value;
+ if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)||RESERVED_PLACEHOLDERS.has(key))return alert('Choose a valid, non-reserved placeholder name.');
+ if(Object.prototype.hasOwnProperty.call(globals(),key))return alert('Placeholder already exists.');
+ globals()[key]=value;newPlaceholderKey.value='';newPlaceholderValue.value='';saveSettings();renderGlobalPlaceholders();renderPreview();return;
+}
+if(e.target.dataset.placeholderRemove){
+ if(!confirm('Remove placeholder? Its references will remain as text in documents.'))return;
+ delete globals()[e.target.dataset.placeholderRemove];saveSettings();renderGlobalPlaceholders();renderPreview();return;
+}
+if(e.target.id==='addCurrency'){
+ const co=profile().company;normalizeCurrencies(co);
+ const code=newCurrencyCode.value.trim().toUpperCase(),symbol=newCurrencySymbol.value.trim()||code;
+ if(!/^[A-Z]{3}$/.test(code))return alert('Use a valid three-letter currency code.');
+ if(co.currencies.some(x=>x.code===code))return alert('Currency already exists.');
+ co.currencies.push({code,symbol:symbol.slice(0,12)});
+ newCurrencyCode.value='';newCurrencySymbol.value='';saveSettings();renderCurrencies();renderDocCurrency();renderPreview();
+}
+if(e.target.dataset.removeCurrency){
+ const co=profile().company,code=e.target.dataset.removeCurrency;
+ if(co.currencies.length===1)return alert('At least one currency is required.');
+ if(!confirm('Remove '+code+' from new document choices? Existing saved documents will retain it.'))return;
+ co.currencies=co.currencies.filter(x=>x.code!==code);
+ normalizeCurrencies(co);saveSettings();renderCurrencies();renderDocCurrency();renderPreview();
+}
 if(e.target.id==='addItem'){doc.items.push(blankRow());renderCreate();renderPreview()}if(e.target.id==='addTotalLine'){tpl().adjustments.push({label:'Adjustment',operation:'add',mode:'fixed',value:0});saveSettings();renderTemplate();renderPreview()}if(e.target.dataset.totalpreset){let p=e.target.dataset.totalpreset,a=p==='tax'?{label:'Tax',operation:'add',mode:'percent',value:0}:p==='charge'?{label:'Logistics / Charge',operation:'add',mode:'fixed',value:0}:{label:'Discount',operation:'subtract',mode:'percent',value:0};tpl().adjustments.push(a);saveSettings();renderTemplate();renderPreview()}if(e.target.dataset.adjdel!==undefined){tpl().adjustments.splice(+e.target.dataset.adjdel,1);saveSettings();renderTemplate();renderPreview()}if(e.target.id==='addDetailField'){let id=nextExtraKey(tpl());tpl().fields.push([id,'New Field','text','half']);doc.fieldValues[id]='';saveSettings();renderTemplate();renderCreate();renderPreview()}if(e.target.dataset.dfdel!==undefined){let i=+e.target.dataset.dfdel,id=tpl().fields[i][0];tpl().fields.splice(i,1);delete doc.fieldValues[id];saveSettings();renderTemplate();renderCreate();renderPreview()}if(e.target.dataset.dfup!==undefined){let i=+e.target.dataset.dfup;if(i>0){let a=tpl().fields;[a[i-1],a[i]]=[a[i],a[i-1]];saveSettings();renderTemplate();renderCreate();renderPreview()}}if(e.target.dataset.dfdown!==undefined){let i=+e.target.dataset.dfdown,a=tpl().fields;if(i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]];saveSettings();renderTemplate();renderCreate();renderPreview()}}if(e.target.dataset.moveup!==undefined){let i=+e.target.dataset.moveup;if(i>0){let a=tpl().columns;[a[i-1],a[i]]=[a[i],a[i-1]];saveSettings();renderTemplate();renderCreate();renderPreview()}}if(e.target.dataset.movedown!==undefined){let i=+e.target.dataset.movedown,a=tpl().columns;if(i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]];saveSettings();renderTemplate();renderCreate();renderPreview()}}
 if(e.target.dataset.del!==undefined){doc.items.splice(+e.target.dataset.del,1);if(!doc.items.length)doc.items.push(blankRow());renderCreate();renderPreview()}
-if(e.target.id==='newBtn'&&confirm('Start a new document?')){newDoc(doc.type);refresh()}
-if(e.target.id==='saveBtn'){download((doc.fieldValues.docno||doc.type).replace(/[^a-z0-9_-]+/gi,'-')+'.docfac.json',{kind:'DocFacDocument',profileId:settings.activeProfileId,profileName:profileLabel(profile()),doc,company:clone(profile().company),template:clone(tpl())})}
-if(e.target.id==='pdfBtn')window.print();
-if(e.target.id==='newProfile'){makeProfile(false)}
-if(e.target.id==='duplicateProfile'){makeProfile(true)}
-if(e.target.id==='deleteProfile'){if(settings.profiles.length===1){alert('At least one business profile is required.')}else if(confirm('Delete this business profile and its document settings?')){let i=settings.profiles.findIndex(p=>p.id===settings.activeProfileId);settings.profiles.splice(i,1);settings.activeProfileId=settings.profiles[Math.max(0,i-1)].id;newDoc(Object.keys(profile().templates)[0]);refresh()}}
-if(e.target.id==='addCompanyField'){profile().company.fields.push({label:'New Field',value:'',place:'header',layout:'half'});refresh()}
+if(e.target.id==='createBusiness'){if(await confirmDocumentChange())makeProfile(false);return;}
+ if(e.target.id==='deleteProfile'){if(settings.profiles.length===1){alert("At least one business profile is required.");return}if(await confirmDocumentChange()&&confirm("Delete this business profile and its settings?")){const i=settings.profiles.indexOf(profile());settings.profiles.splice(i,1);settings.activeProfileId=settings.profiles[Math.max(0,i-1)].id;newDoc(Object.keys(profile().templates)[0]);refresh()}return;}
+ if(e.target.id==='addCompanyField'){profile().company.fields.push({label:'New Field',value:'',place:'header',layout:'half'});refresh()}
 if(e.target.dataset.cfup!==undefined){let i=+e.target.dataset.cfup,a=profile().company.fields;if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];refresh()}}
 if(e.target.dataset.cfdown!==undefined){let i=+e.target.dataset.cfdown,a=profile().company.fields;if(i<a.length-1){[a[i],a[i+1]]=[a[i+1],a[i]];refresh()}}
 if(e.target.dataset.delcf!==undefined){profile().company.fields.splice(+e.target.dataset.delcf,1);refresh()}
@@ -167,15 +616,75 @@ if(e.target.id==='removeLogo'){profile().company.logo='';refresh()}
 if(e.target.id==='exportSettings')download('docfac-settings.json',{kind:'DocFacSettings',settings});
 if(e.target.id==='resetBtn'&&confirm('Reset DocFac settings?')){settings=migrateSettings(clone(defaults));normalizeProfiles();saveSettings();newDoc('Delivery Order');refresh()}
 });
-document.addEventListener('input',e=>{if(e.target.id==='docTitle'){doc.title=e.target.value;renderPreview()}if(e.target.dataset.field){doc.fieldValues[e.target.dataset.field]=e.target.value;renderPreview()}if(e.target.dataset.ri!==undefined){let ri=+e.target.dataset.ri;doc.items[ri][e.target.dataset.key]=e.target.value;updateFormulaInputs(ri);renderPreview()}if(e.target.id==='notes'){doc.notes=e.target.value;renderPreview()}if(e.target.id==='companyName'){profile().company.name=e.target.value;saveSettings();updateProfileLabels();renderPreview()}if(e.target.id==='companyFooter'){profile().company.footer=e.target.value;saveSettings();renderPreview()}if(e.target.id==='companyInfo'){profile().company.headerText=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.cflabel!==undefined){profile().company.fields[+e.target.dataset.cflabel].label=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.cfvalue!==undefined){profile().company.fields[+e.target.dataset.cfvalue].value=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.dflabel!==undefined){tpl().fields[+e.target.dataset.dflabel][1]=e.target.value;saveSettings();renderPreview()}if(e.target.id==='tplTitle'){tpl().title=e.target.value;doc.title=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjlabel!==undefined){tpl().adjustments[+e.target.dataset.adjlabel].label=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjvalue!==undefined){tpl().adjustments[+e.target.dataset.adjvalue].value=Number(e.target.value||0);saveSettings();renderPreview()}if(['sig1','sig2','sig3'].includes(e.target.id)){let t=tpl();t.sigs=[sig1.value,sig2.value,sig3.value];saveSettings();renderPreview()}if(['sigName1','sigName2','sigName3'].includes(e.target.id)){let t=tpl();t.sigNames=[sigName1.value,sigName2.value,sigName3.value];saveSettings();renderPreview()}});
-document.addEventListener('change',e=>{if(['businessProfile','companyProfile','tplBusinessProfile'].includes(e.target.id)){switchProfile(e.target.value,doc.type);return}if(e.target.dataset.dftype!==undefined){tpl().fields[+e.target.dataset.dftype][2]=e.target.value;saveSettings();renderCreate();renderPreview()}if(['fontHeader','fontTitle','fontBody','fontItems','fontFooter'].includes(e.target.id)){profile().fonts.header=fontHeader.value;profile().fonts.title=fontTitle.value;profile().fonts.body=fontBody.value;profile().fonts.items=fontItems.value;profile().fonts.footer=fontFooter.value;saveSettings();renderPreview()}if(e.target.id==='docType'||e.target.id==='tplType'){newDoc(e.target.value);refresh()}if(e.target.id==='logoFile'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{profile().company.logo=r.result;refresh()};r.readAsDataURL(e.target.files[0])}if(e.target.dataset.cfplace!==undefined){profile().company.fields[+e.target.dataset.cfplace].place=e.target.value;refresh()}if(e.target.dataset.cflayout!==undefined){profile().company.fields[+e.target.dataset.cflayout].layout=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjop!==undefined){tpl().adjustments[+e.target.dataset.adjop].operation=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjmode!==undefined){tpl().adjustments[+e.target.dataset.adjmode].mode=e.target.value;saveSettings();renderPreview()}if(['subtotalOn','sig1On','sig2On','sig3On'].includes(e.target.id)){let t=tpl();t.subtotal=subtotalOn.checked;t.sigEnabled=[sig1On.checked,sig2On.checked,sig3On.checked];t.sig=t.sigEnabled.some(Boolean);saveSettings();renderPreview()}if(e.target.id==='openFile'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.doc)throw 0;
+document.addEventListener('input',e=>{
+if(e.target.dataset.placeholderKey){globals()[e.target.dataset.placeholderKey]=e.target.value;saveSettings();renderPreview();return;}if(e.target.dataset.panelText){const [area,i]=e.target.dataset.panelText.split(':');layoutConfig(area).panels[+i].text=e.target.value;if(area!=='footer')saveSettings();renderPreview();return;}
+ if(e.target.dataset.layoutText){
+  const [area,pi,bi]=e.target.dataset.layoutText.split(':');
+  layoutConfig(area).panels[+pi].blocks[+bi].text=e.target.value;
+  saveSettings();renderPreview();return;
+ }
+ if(e.target.dataset.defaultCurrency){profile().company.defaultCurrency=e.target.dataset.defaultCurrency;saveSettings();renderCurrencies();renderDocCurrency();return}
+if(e.target.id==='docTitle'){doc.title=e.target.value;renderPreview()}if(e.target.dataset.field){doc.fieldValues[e.target.dataset.field]=e.target.value;renderPreview()}if(e.target.dataset.ri!==undefined){let ri=+e.target.dataset.ri;const col=tpl().columns.find(c=>c[0]===e.target.dataset.key);doc.items[ri][e.target.dataset.key]=col&&isMoneyColumn(col)?e.target.value.replace(/,/g,''):e.target.value;updateFormulaInputs(ri);renderPreview()}if(e.target.id==='documentFooterText'){documentFooter().text=e.target.value;renderPreview();return}if(e.target.id==='documentNotes'){doc.notes=e.target.value;renderPreview()}if(e.target.id==='documentTerms'){doc.terms=e.target.value;renderPreview()}if(e.target.id==='companyName'){profile().company.name=e.target.value;saveSettings();updateProfileLabels();renderPreview()}if(e.target.id==='companyFooter'){profile().company.footer=e.target.value;saveSettings();renderPreview()}if(e.target.id==='companyInfo'){profile().company.headerText=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.cflabel!==undefined){profile().company.fields[+e.target.dataset.cflabel].label=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.cfvalue!==undefined){profile().company.fields[+e.target.dataset.cfvalue].value=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.dflabel!==undefined){tpl().fields[+e.target.dataset.dflabel][1]=e.target.value;saveSettings();renderPreview()}if(e.target.id==='paperSize'||e.target.id==='pageMargins'){tpl()[e.target.id]=e.target.value;saveSettings();renderPreview()}if(e.target.id==='dividerPosition'){tpl().dividerPosition=e.target.value;saveSettings();renderPreview()}if(e.target.id==='tplTitle'){tpl().title=e.target.value;doc.title=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjlabel!==undefined){tpl().adjustments[+e.target.dataset.adjlabel].label=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjvalue!==undefined){tpl().adjustments[+e.target.dataset.adjvalue].value=Number(e.target.value||0);saveSettings();renderPreview()}if(['sig1','sig2','sig3'].includes(e.target.id)){documentSignatures().sigs=[sig1.value,sig2.value,sig3.value];renderPreview()}if(['sigName1','sigName2','sigName3'].includes(e.target.id)){documentSignatures().sigNames=[sigName1.value,sigName2.value,sigName3.value];renderPreview()}});
+document.addEventListener('focusout',e=>{
+ const input=e.target;
+ if(!input.matches?.('[data-ri][data-key]'))return;
+ const col=tpl().columns.find(c=>c[0]===input.dataset.key);
+ if(col&&(isMoneyColumn(col)||col[0]==='qty')&&!input.readOnly){
+  const value=doc.items[Number(input.dataset.ri)]?.[col[0]];
+  input.value=quantityCell(value,col);
+ }
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='termsTemplateSelect'){
+  const selected=termsLibrary().find(t=>t.id===e.target.value);
+  if(doc.terms.trim()&&selected&&doc.terms!==selected.text&&!confirm('Replace the current Terms & Conditions with "'+selected.name+'"?')){renderTermsTemplates();return}
+  doc.terms=selected?.text||doc.terms;doc.termsTemplateId=selected?.id||'';
+  document.getElementById('documentTerms').value=doc.terms;renderTermsTemplates();renderPreview();termsStatus(selected?'Loaded "'+selected.name+'" into this document.':'Custom document terms; template unlinked.');return;
+ }
+ if(e.target.id==='documentFooterEnabled'){documentFooter().enabled=e.target.checked;document.getElementById('documentFooterOptions').hidden=!e.target.checked;renderPreview();return}
+ if(e.target.dataset.layoutCount){
+  const l=layoutConfig(e.target.dataset.layoutCount);l.columns=Number(e.target.value);
+  while(l.panels.length<l.columns)l.panels.push({align:'left',blocks:[]});
+  l.widths=Array(l.columns).fill(100/l.columns);
+  if(e.target.dataset.layoutCount!=='footer')saveSettings();renderLayoutControls();renderPreview();return;
+ }
+ if(e.target.dataset.panelWidth){
+  const [area,i]=e.target.dataset.panelWidth.split(':');
+  setPanelWidth(area,Number(i),e.target.value);
+  if(area!=='footer')saveSettings();renderLayoutControls();renderPreview();return;
+ }
+ if(e.target.dataset.panelStyle){
+  const [area,i,key]=e.target.dataset.panelStyle.split(':'),st=panelStyle(layoutConfig(area).panels[+i]);
+  st[key]=key==='size'?Math.max(6,Math.min(36,Number(e.target.value)||10)):key==='logoWidth'?Math.max(10,Math.min(70,Number(e.target.value)||23)):e.target.value;
+  if(area!=='footer')saveSettings();renderPreview();return;
+ }
+ if(e.target.dataset.layoutAlign){
+  const [a,i]=e.target.dataset.layoutAlign.split(':');layoutConfig(a).panels[+i].align=e.target.value;
+  if(a!=='footer')saveSettings();renderPreview();return;
+ }
+ if(e.target.id==='docCurrency'){doc.currency=e.target.value;doc.currencySymbol=profile().company.currencies.find(x=>x.code===doc.currency)?.symbol||doc.currency;renderCreate();renderPreview();return}
+ if(['businessProfile','companyProfile','tplBusinessProfile'].includes(e.target.id)){await switchProfile(e.target.value,doc.type);return}if(e.target.dataset.dftype!==undefined){tpl().fields[+e.target.dataset.dftype][2]=e.target.value;saveSettings();renderCreate();renderPreview()}if(['fontHeader','fontTitle','fontBody','fontItems','fontFooter'].includes(e.target.id)){profile().fonts.header=fontHeader.value;profile().fonts.title=fontTitle.value;profile().fonts.body=fontBody.value;profile().fonts.items=fontItems.value;profile().fonts.footer=fontFooter.value;saveSettings();renderPreview()}if(e.target.id==='docType'||e.target.id==='tplType'){if(!(await confirmDocumentChange())){renderSelectors();return;}newDoc(e.target.value);refresh()}if(e.target.id==='logoFile'&&e.target.files[0]){
+ const file=e.target.files[0],businessId=settings.activeProfileId,status=document.getElementById('logoSyncStatus');
+ const input=e.target;input.disabled=true;if(status)status.textContent='Preparing logo…';
+ try{
+  if(!file.type.startsWith('image/'))throw Error('Choose a PNG, JPG or WebP image.');
+  const data=await compactBusinessLogo(file);
+  const target=settings.profiles.find(p=>p.id===businessId);
+  if(!target)throw Error('The selected business changed or was removed.');
+  const oldLogo=target.company.logo;
+  target.company.logo=data;
+  refresh();
+  if(status)status.textContent='Logo saved in this browser.';
+ }catch(error){if(status)status.textContent='Logo not saved: '+error.message;alert('Logo upload failed: '+error.message)}
+ finally{input.disabled=false;input.value=''}
+}if(e.target.dataset.cfplace!==undefined){profile().company.fields[+e.target.dataset.cfplace].place=e.target.value;refresh()}if(e.target.dataset.cflayout!==undefined){profile().company.fields[+e.target.dataset.cflayout].layout=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjop!==undefined){tpl().adjustments[+e.target.dataset.adjop].operation=e.target.value;saveSettings();renderPreview()}if(e.target.dataset.adjmode!==undefined){tpl().adjustments[+e.target.dataset.adjmode].mode=e.target.value;saveSettings();renderPreview()}if(e.target.id==='subtotalOn'){tpl().subtotal=subtotalOn.checked;saveSettings();renderPreview()}if(['sig1On','sig2On','sig3On'].includes(e.target.id)){documentSignatures().sigEnabled=[sig1On.checked,sig2On.checked,sig3On.checked];renderPreview()}if(e.target.id==='openFile'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.doc)throw 0;
   let target=p.profileId&&settings.profiles.find(x=>x.id===p.profileId);
   if(!target&&p.company)target=settings.profiles.find(x=>profileLabel(x)===p.company.name);
   if(!target&&p.company){target={id:nextProfileId(),company:clone(p.company),fonts:clone(defaults.fonts),templates:clone(defaults.templates)};settings.profiles.push(target)}
   if(target)settings.activeProfileId=target.id;
-  if(p.company)profile().company=clone(p.company);
+  if(p.company)profile().company=clone(p.company);if(p.fonts)profile().fonts=Object.assign({},defaults.fonts,p.fonts);if(p.customLayouts)profile().customLayouts=clone(p.customLayouts);if(p.globalPlaceholders)profile().globalPlaceholders=clone(p.globalPlaceholders);
   if(p.template){normalizeTemplateFields(p.template,p.doc.fieldValues);profile().templates[p.doc.type]=clone(p.template)}
-  doc=p.doc;normalizeProfiles();refresh()
+  doc=p.doc;doc.terms=doc.terms||'';doc.termsTemplateId=doc.termsTemplateId||'';if(!doc.footerConfig&&p.company){documentFooter().text=p.company.footer||'';if(documentFooter().text.trim()&&!documentFooter().layout.panels.some(v=>panelText(v).trim()))documentFooter().layout={columns:1,panels:[{align:'center',text:'{footerText}'}]};}if(doc.type==='Statement of Claim'&&p.template?.columns?.some(c=>c[0]==='amount'&&c[2]==='formula')){for(const r of doc.items||[]){if(r.amount==null||r.amount==='')r.amount=String(currencyNumber(r.qty)*currencyNumber(r.unit_price))}}normalizeProfiles();refresh();markDocumentSaved();showDocPage('create')
 }catch{alert('Invalid DocFac document file.')}};r.readAsText(e.target.files[0])}
 if(e.target.id==='importSettings'&&e.target.files[0]){let r=new FileReader();r.onload=()=>{try{let p=JSON.parse(r.result);if(!p.settings)throw 0;settings=migrateSettings(p.settings);normalizeProfiles();saveSettings();newDoc(Object.keys(profile().templates)[0]);refresh()}catch{alert('Invalid settings file.')}};r.readAsText(e.target.files[0])}});
 let dragFrom=null;
@@ -183,6 +692,5 @@ document.addEventListener('dragstart',e=>{const row=e.target.closest('.dragcol')
 document.addEventListener('dragend',e=>{const row=e.target.closest('.dragcol');if(row)row.classList.remove('dragging');dragFrom=null});
 document.addEventListener('dragover',e=>{if(e.target.closest('.dragcol'))e.preventDefault()});
 document.addEventListener('drop',e=>{const row=e.target.closest('.dragcol');if(!row||dragFrom===null)return;e.preventDefault();const to=Number(row.dataset.colindex);if(to===dragFrom)return;const a=tpl().columns;const [moved]=a.splice(dragFrom,1);a.splice(to,0,moved);saveSettings();renderTemplate();renderCreate();renderPreview()});
-refresh();
-</script>
-</body></html>
+newDoc("Delivery Order");refresh();
+</script></body></html>
